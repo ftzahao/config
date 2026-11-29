@@ -180,6 +180,8 @@ rules: #!replace
   - RULE-SET,Whatsapp,Meta
   - RULE-SET,Lan,DIRECT
   - GEOIP,LAN,DIRECT
+  - GEOSITE,CN,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
   - MATCH,默认
 
 proxy-groups: #!replace
