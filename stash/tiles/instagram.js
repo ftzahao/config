@@ -1,5 +1,6 @@
-const UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+// 非浏览器 UA：Meta 反爬拦的是「浏览器 UA + 非浏览器 TLS」的指纹错配，
+// 伪装桌面 Chrome 容易吃挑战页；非浏览器身份实测直接 200 且 PolarisSiteData 保留（2026-11-30 验证）。
+const UA = "Stash/1.0 CFNetwork"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

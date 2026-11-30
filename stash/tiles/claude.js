@@ -1,11 +1,11 @@
-const UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+// 非浏览器 UA：与真实客户端身份一致即可，trace 端点不按 UA 拦截（2026-11-30 验证）。
+const UA = "Stash/1.0 CFNetwork"
 
 // 回调永不返回时 tile 会永久停在「检测中…」，因此 request() 自带超时兜底。
 // 预算取 params.timeout（Stash 自己用它当请求上限）再放宽 400ms：
 //   · 不能比 Stash 先放弃 —— 否则慢但成功的请求会被误报成「网络错误」
 //   · 也不能无限等 —— 否则面板一直转圈
-// 超时统一以 { error: "timeout" } 收口，交给各脚本已有的网络错误分支处理。
+// 超时统一以 { error: "timeout" } 收口，交给网络错误分支处理。
 function request(method, params) {
   const limit = ((params && Number(params.timeout) > 0 ? Number(params.timeout) : 8) * 1000) + 400
   const later = typeof setTimeout === "function" ? setTimeout : null
@@ -40,15 +40,6 @@ function text(zh, en) {
 function statusOf(response) {
   if (!response) return undefined
   return response.status !== undefined ? response.status : response.statusCode
-}
-
-function header(headers, name) {
-  if (!headers) return undefined
-  const lower = name.toLowerCase()
-  for (const key in headers) {
-    if (key.toLowerCase() === lower) return headers[key]
-  }
-  return undefined
 }
 
 // 按顺序尝试多个正则，返回第一个命中并归一为大写的两字母国家码
@@ -87,15 +78,12 @@ const BLOCKED_REGIONS = [
   "AF", "BY", "CN", "CU", "HK", "IR", "KP", "MM", "MO", "RU", "SY", "TM", "VE", "YE"
 ]
 
-// claude.ai 整站（含 /login）被 Cloudflare 托管挑战挡住，浏览器之外拿不到任何地区信息。
-// platform.claude.com 会服务端渲染 Anthropic 自己的出口地区判断：\"ipCountry\":\"XX\"
-function countryOf(html) {
-  return codeOf(html, [/ipCountry\\*"\s*:\s*\\*"([A-Za-z]{2})\\*"/])
-}
-
 async function main() {
+  // claude.ai 整站（含 platform.claude.com/login）在机房出口上被 Cloudflare 托管挑战挡住，
+  // 登录页的 SSR ipCountry 也已改为客户端取数（实测渲染 "ipCountry":null）。
+  // cdn-cgi/trace 是 CF 免挑战的纯文本端点，能稳定给出出口地区：loc=XX。
   const { error, response, data } = await request("GET", {
-    url: "https://platform.claude.com/login",
+    url: "https://claude.ai/cdn-cgi/trace",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
     timeout: 3
@@ -119,44 +107,8 @@ async function main() {
     return
   }
 
-  // 页面明写「本地区不可用」：不能因为 ipCountry 解析不出来就判「可用」
-  const lower = body.toLowerCase()
-  if (
-    lower.includes("not available in your country") ||
-    lower.includes("not available in your region") ||
-    lower.includes("isn't available in your region")
-  ) {
-    $done({ content: text("不可用", "Unavailable"), backgroundColor: "#FF3B30" })
-    return
-  }
-
   if (status === 429) {
     $done({ content: text("请求限流", "Rate Limited"), backgroundColor: "#FF9500" })
-    return
-  }
-
-  // console.anthropic.com → platform.claude.com 之类的正常搬家，不是地区封锁；
-  // 但跳到 Anthropic 体系之外的域名说明被劫持/被拦，不能判「可用」
-  if (status === 301 || status === 302 || status === 303 || status === 307 || status === 308) {
-    const location = String(header(response.headers, "location") || "").trim()
-    // 协议相对（//host/path）也要取出 host：否则 host 为空会让下面的站外判定失效
-    const host = (location.startsWith("//")
-      ? location.slice(2)
-      : location.replace(/^https?:\/\//i, "")
-    )
-      .split("/")[0]
-      .split(":")[0]
-      .toLowerCase()
-
-    if (host && !/(^|\.)(claude\.ai|claude\.com|anthropic\.com)$/i.test(host)) {
-      $done({ content: text("被拦截", "Blocked") + " -> " + host, backgroundColor: "#FF9500" })
-      return
-    }
-
-    $done({
-      content: text("可用 ", "Available ") + "-> " + (host || "?"),
-      backgroundColor: "#D97757"
-    })
     return
   }
 
@@ -165,11 +117,11 @@ async function main() {
     return
   }
 
-  const country = countryOf(body)
+  // trace 是每行 key=value 的纯文本
+  const country = codeOf(body, [/^loc=([A-Za-z]{2})$/m])
 
-  // 200 但没解析到 ipCountry：页面结构变了，只能确认「连得上 Anthropic」
   if (!country) {
-    $done({ content: text("可用", "Available"), backgroundColor: "#D97757" })
+    $done({ content: text("地区未知", "Region Unknown"), backgroundColor: "#FF9500" })
     return
   }
 

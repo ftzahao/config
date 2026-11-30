@@ -1,5 +1,6 @@
-const UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+// 非浏览器 UA：Meta 的 MockingBird 前置代理拦的是「浏览器 UA + 非浏览器 TLS」的指纹错配，
+// 伪装成桌面 Chrome 反而必吃 400；老老实实报非浏览器身份实测直接 200（2026-11-30 验证）。
+const UA = "Stash/1.0 CFNetwork"
 // ---- 本脚本配置 ----
 // 只放 facebook.com：400 时用同域 favicon 复查，fbcdn.net 等静态域不参与落地判定。
 const DOMAINS = ["facebook.com"]
@@ -144,8 +145,8 @@ function doneError(status) {
 }
 
 // 落地域名判定：不跟随重定向，直接看服务端把请求路由到了哪个地区/站点。
-// 实测（2026-10-18，海外出口）：带上桌面 UA 访问首页会被 MockingBird 前置代理直接 400，
-// 去掉 UA 反而 200。所以 400 不能直接当「服务挂了」——「网站可达但首页挑 UA」要显式标成「受限」。
+// 实测（2026-11-30）：非浏览器 UA 首页直接 200；若仍吃 400（风控口径变化），
+// 用同域 favicon 复查链路是否通——「网站可达但首页被挑」要显式标成「受限」，不能当服务挂了。
 async function main() {
   // 两次请求共享同一个 TILE_BUDGET_MS：否则首页 2.5s + favicon 2.5s 最坏能拖到 5s
   const started = Date.now()

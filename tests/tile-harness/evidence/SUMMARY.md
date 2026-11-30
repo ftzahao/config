@@ -113,3 +113,32 @@ node tests/tile-harness/run-all.mjs   # 全量 1272 条，退出码 0
    建议每季度用 §3 的命令重跑一遍本表。
 3. Stash 真机的 JavaScriptCore 与 Node 的 V8 在极少数 API 上可能有差异，本测试台覆盖不到。
 4. `$httpClient` 在长按节点时会走该节点代理；本机实测用的是本机出口，**不代表**某个具体节点的表现。
+
+## 5. 【2026-11-30】修复批次：Instagram / Claude / ChatGPT / Facebook（真机显示被拦截/受限/未知）
+
+**症状**：真机四张卡片显示「被拦截 / 受限 / 未知」，实际 App 均可用。
+**根因**：这些站点对机房出口 + 非浏览器 TLS 的探测有最强反爬 ——
+Meta 的 MockingBird 拦「浏览器 UA + 非浏览器 TLS」的**指纹错配**，
+Claude 站群上了 CF 托管挑战且登录页 SSR 的 `ipCountry` 已改为客户端取数（实测渲染 `"ipCountry":null`）。
+
+| 卡片 | 原口径 | 实测问题 | 新口径 | 2026-11-30 实测判定 |
+|---|---|---|---|---|
+| Instagram | `www.instagram.com/` + 桌面 Chrome UA | 指纹错配 → 挑战页/未知 | 同端点 + 非浏览器 UA `Stash/1.0 CFNetwork` | 200 (394KB)，PolarisSiteData 保留 → **可用 (XX)** |
+| Facebook | `www.facebook.com/` + 桌面 Chrome UA | MockingBird 恒 400 → 永远「受限」 | 同端点 + 非浏览器 UA | 200 (368KB) → **可用** |
+| Claude | `platform.claude.com/login`（253KB） | CF 挑战 + `ipCountry:null`，地区解析失效 | `claude.ai/cdn-cgi/trace`（230B，免挑战） | 200 `loc=US` → **可用 (US)** |
+| ChatGPT | `chatgpt.com/cdn-cgi/trace` 单探针 | 个别脏出口上 chatgpt.com zone 对 trace 下挑战 | 主探针不变 + `api.openai.com/cdn-cgi/trace` 回退（同账户另一 zone，共享总预算 3000ms） | 200 `loc=…` → **可用 (XX)** |
+
+> 修正 §0 的表述：`/cdn-cgi/trace` 的 `loc=` 是 Cloudflare 对出口 IP 的地理判定，
+> 对 Claude / ChatGPT 这类整站被 CF 托管挑战的服务，它是**唯一**能在非浏览器环境拿到地区的口径。
+> Meta 系（Instagram / Facebook）则相反 —— trace 不可用（不在 CF 上），但非浏览器 UA 能拿到完整首页与 PolarisSiteData。
+
+复现命令：
+
+```bash
+# Meta 系：桌面 UA 吃 400/挑战，非浏览器 UA 直接 200
+curl -s -m 10 -A "Mozilla/5.0 ... Chrome/122.0.0.0 ..." -o /dev/null -w "%{http_code}\n" https://www.facebook.com/   # → 400
+curl -s -m 10 -A "Stash/1.0 CFNetwork" -o /dev/null -w "%{http_code}\n" https://www.facebook.com/                    # → 200
+
+# Claude：登录页 ipCountry 已改 null；trace 直接给地区
+curl -s -m 10 https://claude.ai/cdn-cgi/trace | grep ^loc=    # → loc=XX
+```

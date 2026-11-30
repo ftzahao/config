@@ -1,27 +1,30 @@
-const UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+// 非浏览器 UA：与真实客户端身份一致即可，trace 端点不按 UA 拦截（2026-11-30 验证）。
+const UA = "Stash/1.0 CFNetwork"
 
-// 回调永不返回时 tile 会永久停在「检测中…」，因此 request() 自带超时兜底。
-// 预算取 params.timeout（Stash 自己用它当请求上限）再放宽 400ms：
-//   · 不能比 Stash 先放弃 —— 否则慢但成功的请求会被误报成「网络错误」
-//   · 也不能无限等 —— 否则面板一直转圈
-// 超时统一以 { error: "timeout" } 收口，交给各脚本已有的网络错误分支处理。
-function request(method, params) {
-  const limit = ((params && Number(params.timeout) > 0 ? Number(params.timeout) : 8) * 1000) + 400
-  const later = typeof setTimeout === "function" ? setTimeout : null
-  const cancel = typeof clearTimeout === "function" ? clearTimeout : null
+// 整个 tile 的 $done 总预算：主探针 + 回退共享，保证「回调永不返回」时也能在预算内收口。
+const TILE_BUDGET_MS = 3000
+
+function request(method, params, budgetMs) {
+  // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
+  // 原生桥接对象脱离 receiver 会丢 this（真机上可能 TypeError）。
+  const cap = typeof budgetMs === "number" && budgetMs > 0 ? budgetMs : TILE_BUDGET_MS
+  // params.timeout 只留给 Stash 自己用；这里的兜底时刻取「声明超时」与「剩余预算」的较小值
+  const declared = params && Number(params.timeout) > 0 ? Number(params.timeout) * 1000 : Infinity
+  const limit = Math.max(500, Math.min(declared, cap))
+  // 运行时没有 setTimeout 时退化为「不超时」，至少不让脚本整体崩溃
+  const later = typeof setTimeout === "function" ? setTimeout : (fn, ms) => {}
+
   return new Promise((resolve) => {
     let settled = false
     const finish = (value) => {
       if (settled) return
       settled = true
-      if (cancel && timer) cancel(timer)
+      if (typeof clearTimeout === "function") clearTimeout(timer)
       resolve(value)
     }
-    const timer = later ? later(() => finish({ error: "timeout" }), limit) : null
+
+    const timer = later(() => finish({ error: "timeout" }), limit)
     const callback = (error, response, data) => finish({ error, response, data })
-    // 不要先把方法取出来再调用：脱离 $httpClient 后 this 会丢失。
-    // 方法名统一归一为大写，避免传 "post" 时静默走成 GET。
     const upper = String(method || "").toUpperCase()
     if (upper === "POST") $httpClient.post(params, callback)
     else $httpClient.get(params, callback)
@@ -40,15 +43,6 @@ function text(zh, en) {
 function statusOf(response) {
   if (!response) return undefined
   return response.status !== undefined ? response.status : response.statusCode
-}
-
-function header(headers, name) {
-  if (!headers) return undefined
-  const lower = name.toLowerCase()
-  for (const key in headers) {
-    if (key.toLowerCase() === lower) return headers[key]
-  }
-  return undefined
 }
 
 // 按顺序尝试多个正则，返回第一个命中并归一为大写的两字母国家码
@@ -85,58 +79,87 @@ function isChallenge(status, body) {
 // 与 Anthropic、Gemini 的名单都不同，不要互相照抄。
 const BLOCKED_REGIONS = ["BY", "CN", "CU", "HK", "IR", "KP", "MO", "RU", "SY", "VE"]
 
-async function main() {
-  // chatgpt.com 首页 / backend-api 全部被 Cloudflare 托管挑战拦住（403 无 JS 页面），
-  // 只有 cdn-cgi/trace 是纯文本、能稳定给出出口地区：loc=XX
-  const { error, response, data } = await request("GET", {
-    url: "https://chatgpt.com/cdn-cgi/trace",
-    "auto-redirect": false,
-    headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 3
-  })
-
-  if (error) {
-    $done({ content: text("网络错误", "Network Error"), backgroundColor: "#FF9500" })
-    return
-  }
-
-  if (!response) {
-    $done({ content: text("无响应", "No Response"), backgroundColor: "#FF9500" })
-    return
-  }
+// 把一次 trace 探测归类：region（拿到地区）/ network / challenge / rate / no-loc / error
+function classify(result) {
+  const { error, response, data } = result
+  if (error || !response) return { kind: "network" }
 
   const status = statusOf(response)
   const body = String(data || "")
 
-  if (isChallenge(status, body)) {
-    $done({ content: text("被拦截", "Blocked"), backgroundColor: "#FF9500" })
-    return
-  }
-
-  if (status === 429) {
-    $done({ content: text("请求限流", "Rate Limited"), backgroundColor: "#FF9500" })
-    return
-  }
-
-  if (status !== 200) {
-    $done({ content: text("错误 (", "Error (") + (status || "?") + ")", backgroundColor: "#FF9500" })
-    return
-  }
+  if (isChallenge(status, body)) return { kind: "challenge" }
+  if (status === 429) return { kind: "rate" }
+  if (status !== 200) return { kind: "error", status }
 
   // trace 是每行 key=value 的纯文本
   const country = codeOf(body, [/^loc=([A-Za-z]{2})$/m])
+  if (country) return { kind: "region", country }
+  return { kind: "no-loc" }
+}
 
-  if (!country) {
-    $done({ content: text("地区未知", "Region Unknown"), backgroundColor: "#FF9500" })
-    return
-  }
-
+function doneByRegion(country) {
   if (BLOCKED_REGIONS.indexOf(country) >= 0) {
     $done({ content: text("被封锁", "Blocked") + " (" + country + ")", backgroundColor: "#FF3B30" })
     return
   }
-
   $done({ content: text("可用", "Available") + " (" + country + ")", backgroundColor: "#10A37F" })
+}
+
+async function main() {
+  // 主探针：chatgpt.com 的 cdn-cgi/trace 是 CF 免挑战的纯文本端点，稳定给出出口地区 loc=XX。
+  // 但个别脏出口上 chatgpt.com zone 仍会对 trace 下挑战；api.openai.com 是同账户的另一 zone、
+  // 挑战规则不同（2026-11-30 实测两者都开放），主探针被拦时用它回退一次。
+  const started = Date.now()
+  const first = classify(
+    await request("GET", {
+      url: "https://chatgpt.com/cdn-cgi/trace",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 3
+    }, TILE_BUDGET_MS)
+  )
+
+  if (first.kind === "region") {
+    doneByRegion(first.country)
+    return
+  }
+
+  // 回退只在还有预算时进行：两次请求共享 TILE_BUDGET_MS，不拖垮面板。
+  const remaining = TILE_BUDGET_MS - (Date.now() - started)
+  if (remaining > 300) {
+    const second = classify(
+      await request("GET", {
+        url: "https://api.openai.com/cdn-cgi/trace",
+        "auto-redirect": false,
+        headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+        timeout: 3
+      }, remaining)
+    )
+
+    if (second.kind === "region") {
+      doneByRegion(second.country)
+      return
+    }
+  }
+
+  // 回退也没拿到地区：按主探针的形态收口（主探针才是 ChatGPT 可用性的权威口径）。
+  if (first.kind === "network") {
+    $done({ content: text("网络错误", "Network Error"), backgroundColor: "#FF9500" })
+    return
+  }
+  if (first.kind === "challenge") {
+    $done({ content: text("被拦截", "Blocked"), backgroundColor: "#FF9500" })
+    return
+  }
+  if (first.kind === "rate") {
+    $done({ content: text("请求限流", "Rate Limited"), backgroundColor: "#FF9500" })
+    return
+  }
+  if (first.kind === "no-loc") {
+    $done({ content: text("地区未知", "Region Unknown"), backgroundColor: "#FF9500" })
+    return
+  }
+  $done({ content: text("错误 (", "Error (") + (first.status || "?") + ")", backgroundColor: "#FF9500" })
 }
 
 ;(async () => {
