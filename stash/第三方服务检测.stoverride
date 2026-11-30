@@ -189,16 +189,6 @@ tiles:
     url: https://discord.com
     timeout: 15
 
-  - name: Check_LinkedIn
-    interval: 1800
-    collapsed: true
-    title: "LinkedIn"
-    content: 检测中...
-    icon: briefcase.fill
-    backgroundColor: "#0A66C2"
-    url: https://www.linkedin.com
-    timeout: 15
-
   # ---------- AI 服务 ----------
   - name: Check_Grok
     interval: 1800
@@ -220,16 +210,6 @@ tiles:
     url: https://x.ai
     timeout: 15
 
-  - name: Check_Perplexity
-    interval: 1800
-    collapsed: true
-    title: "Perplexity"
-    content: 检测中...
-    icon: questionmark.circle.fill
-    backgroundColor: "#1FB8CD"
-    url: https://www.perplexity.ai
-    timeout: 15
-
   - name: Check_Copilot
     interval: 1800
     collapsed: true
@@ -248,16 +228,6 @@ tiles:
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconHuggingface.png
     backgroundColor: "#FFD21E"
     url: https://huggingface.co
-    timeout: 15
-
-  - name: Check_Poe
-    interval: 1800
-    collapsed: true
-    title: "Poe"
-    content: 检测中...
-    icon: text.alignleft
-    backgroundColor: "#5D3FD3"
-    url: https://poe.com
     timeout: 15
 
   # ---------- 流媒体与国内服务 ----------
@@ -342,16 +312,6 @@ tiles:
     url: https://store.steampowered.com
     timeout: 15
 
-  - name: Check_Epic
-    interval: 1800
-    collapsed: true
-    title: "Epic Games"
-    content: 检测中...
-    icon: gift.fill
-    backgroundColor: "#2A2A2A"
-    url: https://store.epicgames.com
-    timeout: 15
-
   - name: Check_PyPI
     interval: 1800
     collapsed: true
@@ -423,26 +383,6 @@ tiles:
     url: https://www.reddit.com
     timeout: 15
 
-  - name: Check_PoeAPI
-    interval: 1800
-    collapsed: true
-    title: "Poe (API)"
-    content: 检测中...
-    icon: server.rack
-    backgroundColor: "#5D3FD3"
-    url: https://poe.com
-    timeout: 15
-
-  - name: Check_EpicStore
-    interval: 1800
-    collapsed: true
-    title: "Epic Store (严格)"
-    content: 检测中...
-    icon: cart
-    backgroundColor: "#2A2A2A"
-    url: https://store.epicgames.com
-    timeout: 15
-
 script-providers:
   IPPure-IP-Info:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/ippure-ip-info.js
@@ -511,10 +451,6 @@ script-providers:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/discord.js
     interval: 86400
 
-  Check_LinkedIn:
-    url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/linkedin.js
-    interval: 86400
-
   # ---------- AI 服务 ----------
   Check_Grok:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/grok.js
@@ -524,20 +460,12 @@ script-providers:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/xai.js
     interval: 86400
 
-  Check_Perplexity:
-    url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/perplexity.js
-    interval: 86400
-
   Check_Copilot:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/copilot.js
     interval: 86400
 
   Check_HuggingFace:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/huggingface.js
-    interval: 86400
-
-  Check_Poe:
-    url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/poe.js
     interval: 86400
 
   # ---------- 流媒体与国内服务 ----------
@@ -574,10 +502,6 @@ script-providers:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/steam.js
     interval: 86400
 
-  Check_Epic:
-    url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/epic.js
-    interval: 86400
-
   Check_PyPI:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/pypi.js
     interval: 86400
@@ -605,12 +529,4 @@ script-providers:
 
   Check_RedditAPI:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/reddit_api.js
-    interval: 86400
-
-  Check_PoeAPI:
-    url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/poe_api.js
-    interval: 86400
-
-  Check_EpicStore:
-    url: https://raw.githubusercontent.com/ftzahao/config/main/stash/tiles/epic_store.js
     interval: 86400
