@@ -7,6 +7,7 @@ payload:
 
   - DOMAIN,rewards.bing.com
   - DOMAIN,msrewardspme.azureedge.net
+  - DOMAIN-SUFFIX,wogi.gifts
 
   - DOMAIN-SUFFIX,ipfx.net
 
