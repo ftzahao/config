@@ -33,122 +33,77 @@ rule-providers:
     format: yaml
     interval: 86400
   Apple:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Apple/Apple.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Apple/Apple.yaml
     behavior: classical
-    format: yaml
-    interval: 86400
-  Apple_Domain:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Apple/Apple_Domain.yaml
-    behavior: domain
     format: yaml
     interval: 86400
   Alibaba:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Alibaba/Alibaba.yaml
-    behavior: classical
-    format: yaml
-    interval: 86400
-  Alibaba_Domain:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Alibaba/Alibaba_Domain.yaml
-    behavior: domain
-    format: yaml
-    interval: 86400
-  CloudCN:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Cloud/CloudCN/CloudCN.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Alibaba/Alibaba.yaml
     behavior: classical
     format: yaml
     interval: 86400
   ChinaMax:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/ChinaMax/ChinaMax.yaml
     behavior: classical
     format: yaml
     interval: 86400
-  ChinaMax_Domain:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax_Domain.yaml
-    behavior: domain
-    format: yaml
-    interval: 86400
-  ChinaMax_IP:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax_IP.yaml
-    behavior: ipcidr
-    format: yaml
-    interval: 86400
   Lan:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Lan/Lan.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Lan/Lan.yaml
     behavior: classical
     format: yaml
     interval: 86400
   Telegram:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Telegram/Telegram.yaml
     behavior: classical
     format: yaml
     interval: 86400
   Youtube:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/YouTube/YouTube.yaml
     behavior: classical
     format: yaml
     interval: 86400
   Netflix:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Netflix/Netflix.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Netflix/Netflix.yaml
     behavior: classical
     format: yaml
     interval: 86400
-  Netflix_IP:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Netflix/Netflix_IP.yaml
-    behavior: ipcidr
-    format: yaml
-    interval: 86400
   Disney:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Disney/Disney.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Disney/Disney.yaml
     behavior: classical
     format: yaml
     interval: 86400
   Spotify:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Spotify/Spotify.yaml
     behavior: classical
     format: yaml
     interval: 86400
-  x:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml
+  X:
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/X/X.yaml
     behavior: classical
     format: yaml
     interval: 86400
   TikTok:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/TikTok/TikTok.yaml
     behavior: classical
     format: yaml
     interval: 86400
   Steam:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Steam/Steam.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Steam/Steam.yaml
     behavior: classical
     format: yaml
     interval: 86400
   OpenAI:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/OpenAI/OpenAI.yaml
     behavior: classical
     format: yaml
     interval: 86400
   Anthropic:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Anthropic/Anthropic.yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Anthropic/Anthropic.yaml
     behavior: classical
     format: yaml
     interval: 86400
-  Claude:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.yaml
-    behavior: classical
-    format: yaml
-    interval: 86400
-  Instagram:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml
-    behavior: classical
-    format: yaml
-    interval: 86400
-  Threads:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Threads/Threads.yaml
-    behavior: classical
-    format: yaml
-    interval: 86400
-  Whatsapp:
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Whatsapp/Whatsapp.yaml
+  Meta:
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Meta/Meta.yaml
     behavior: classical
     format: yaml
     interval: 86400
@@ -156,28 +111,19 @@ rule-providers:
 rules: #!replace
   - RULE-SET,FtzahaoDirect,DIRECT
   - RULE-SET,Apple,DIRECT
-  - RULE-SET,Apple_Domain,DIRECT
   - RULE-SET,Alibaba,DIRECT
-  - RULE-SET,Alibaba_Domain,DIRECT
-  - RULE-SET,CloudCN,DIRECT
   - RULE-SET,ChinaMax,DIRECT
-  - RULE-SET,ChinaMax_Domain,DIRECT
-  - RULE-SET,ChinaMax_IP,DIRECT
   - RULE-SET,Telegram,Telegram
   - RULE-SET,Youtube,Youtube
   - RULE-SET,Netflix,Netflix
-  - RULE-SET,Netflix_IP,Netflix
   - RULE-SET,Disney,Disney
   - RULE-SET,Spotify,Spotify
-  - RULE-SET,x,x
+  - RULE-SET,X,X
   - RULE-SET,TikTok,TikTok
   - RULE-SET,Steam,Steam
   - RULE-SET,OpenAI,OpenAI
-  - RULE-SET,Anthropic,Claude
-  - RULE-SET,Claude,Claude
-  - RULE-SET,Instagram,Meta
-  - RULE-SET,Threads,Meta
-  - RULE-SET,Whatsapp,Meta
+  - RULE-SET,Anthropic,Anthropic
+  - RULE-SET,Meta,Meta
   - RULE-SET,Lan,DIRECT
   - GEOIP,LAN,DIRECT
   - GEOSITE,CN,DIRECT
@@ -229,7 +175,7 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-  - name: x
+  - name: X
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosX.png
     type: select
     proxies:
@@ -334,8 +280,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-  - name: Claude
-    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstClaude.png
+  - name: Anthropic
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosAnthropicIcon.png
     type: select
     proxies:
       - 默认
