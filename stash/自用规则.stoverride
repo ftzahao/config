@@ -82,8 +82,8 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
-  X:
-    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/X/X.yaml
+  Twitter:
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Twitter/Twitter.yaml
     behavior: classical
     format: yaml
     interval: 86400
@@ -102,8 +102,8 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
-  Anthropic:
-    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Anthropic/Anthropic.yaml
+  Claude:
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Claude/Claude.yaml
     behavior: classical
     format: yaml
     interval: 86400
@@ -123,11 +123,11 @@ rules: #!replace
   - RULE-SET,Netflix,Netflix
   - RULE-SET,Disney,Disney
   - RULE-SET,Spotify,Spotify
-  - RULE-SET,X,X
+  - RULE-SET,Twitter,Twitter
   - RULE-SET,TikTok,TikTok
   - RULE-SET,Steam,Steam
   - RULE-SET,OpenAI,OpenAI
-  - RULE-SET,Anthropic,Anthropic
+  - RULE-SET,Claude,Claude
   - RULE-SET,Meta,Meta
   - RULE-SET,Lan,DIRECT
   - GEOIP,LAN,DIRECT
@@ -180,7 +180,7 @@ proxy-groups: #!replace
       - 马来西亚
       - DIRECT
       - REJECT
-  - name: X
+  - name: Twitter
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosX.png
     type: select
     proxies:
@@ -285,8 +285,8 @@ proxy-groups: #!replace
       - 马来西亚
       - DIRECT
       - REJECT
-  - name: Anthropic
-    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosAnthropicIcon.png
+  - name: Claude
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstClaude.png
     type: select
     proxies:
       - 默认
