@@ -16,13 +16,13 @@ dns:
     - "+.local"
 
 rule-providers:
-  FtzahaoDirect:
+  AHaoDirect:
     url: https://raw.githubusercontent.com/ftzahao/config/main/stash/Direct.yaml
     behavior: classical
     format: yaml
     interval: 86400
-  Lan:
-    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Lan/Lan.yaml
+  AHaoLan:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/stash/Lan.yaml
     behavior: classical
     format: yaml
     interval: 86400
@@ -98,8 +98,8 @@ rule-providers:
     interval: 86400
 
 rules: #!replace
-  - RULE-SET,FtzahaoDirect,DIRECT
-  - RULE-SET,Lan,DIRECT
+  - RULE-SET,AHaoDirect,DIRECT
+  - RULE-SET,AHaoLan,DIRECT
   - RULE-SET,Apple,DIRECT
   - RULE-SET,Alibaba,DIRECT
   - RULE-SET,ChinaMax,DIRECT
