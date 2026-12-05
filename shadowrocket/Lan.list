@@ -1,9 +1,9 @@
-# NAME: Lan-Shadowrocket
-# PURPOSE: Self-maintained local / LAN DIRECT rules for Shadowrocket
-# VERSION: 1.0
-# NO remote rule dependency. Add these lines under the [Rule] section
-# of your existing Shadowrocket configuration. Keep them ABOVE broader rules.
-# Generated from the self-maintained Lan.yaml; policies are explicitly DIRECT.
+# 名称：Lan
+# 用途：自行维护的本地 / 局域网直连规则（Shadowrocket 格式）
+# 版本：1.0
+# 说明：无远程规则依赖。把这些行加入配置的 [Rule] 段，并放在宽泛规则之前。
+# 本文件由 Lan.yaml 同步生成，与 Stash 版的区别是每条规则显式带 DIRECT 策略：
+# IP-CIDR 规则的策略写在 no-resolve 之前，域名规则的策略写在末尾。
 
 IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 IP-CIDR6,::1/128,DIRECT,no-resolve
@@ -91,3 +91,4 @@ DOMAIN-SUFFIX,8.e.f.ip6.arpa,DIRECT
 DOMAIN-SUFFIX,9.e.f.ip6.arpa,DIRECT
 DOMAIN-SUFFIX,a.e.f.ip6.arpa,DIRECT
 DOMAIN-SUFFIX,b.e.f.ip6.arpa,DIRECT
+DOMAIN-SUFFIX,f.f.ip6.arpa,DIRECT

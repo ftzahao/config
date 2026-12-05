@@ -1,46 +1,48 @@
-# NAME: Lan
-# PURPOSE: Self-maintained local / LAN bypass rules for Stash
-# VERSION: 1.0
-# NOTES:
-# - No remote URL or third-party rule dependency.
-# - Use with behavior: classical, format: yaml.
-# - Keep the RULE-SET,Lan,DIRECT reference near the top of the main rules list.
-# - IP-CIDR entries use no-resolve to avoid DNS lookups just to test a CIDR.
+# 名称：Lan
+# 用途：自行维护的本地 / 局域网直连规则集（Stash）
+# 版本：1.0
+# 说明：
+# - 无远程 URL，也不依赖第三方规则集。
+# - 配合 behavior: classical、format: yaml 使用。
+# - 主配置中的 RULE-SET,Lan,DIRECT 引用请放在规则列表靠前位置。
+# - IP-CIDR 条目统一使用 no-resolve，避免为了匹配 CIDR 而额外发起 DNS 查询。
+# - 本文件只写规则本身，不写策略名；直连策略由主配置的 RULE-SET 引用指定。
 
 payload:
   # ---------------------------------------------------------------------------
-  # 1. Loopback: this Mac / this device only
+  # 1. 回环地址：仅本机
   # ---------------------------------------------------------------------------
   - IP-CIDR,127.0.0.0/8,no-resolve
   - IP-CIDR6,::1/128,no-resolve
 
   # ---------------------------------------------------------------------------
-  # 2. Private IPv4 networks (RFC 1918)
+  # 2. 私有 IPv4 网段（RFC 1918）
   # ---------------------------------------------------------------------------
   - IP-CIDR,10.0.0.0/8,no-resolve
   - IP-CIDR,172.16.0.0/12,no-resolve
   - IP-CIDR,192.168.0.0/16,no-resolve
 
   # ---------------------------------------------------------------------------
-  # 3. Link-local IPv4 / IPv6
+  # 3. IPv4 / IPv6 链路本地地址
   # ---------------------------------------------------------------------------
   - IP-CIDR,169.254.0.0/16,no-resolve
   - IP-CIDR6,fe80::/10,no-resolve
 
   # ---------------------------------------------------------------------------
-  # 4. IPv6 Unique Local Addresses (ULA)
+  # 4. IPv6 唯一本地地址（ULA，fc00::/7）
   # ---------------------------------------------------------------------------
   - IP-CIDR6,fc00::/7,no-resolve
 
   # ---------------------------------------------------------------------------
-  # 5. Shared address space (RFC 6598; also commonly used by Tailscale)
-  #    This is not RFC1918 LAN, but is non-public shared space.
+  # 5. 共享地址段（RFC 6598，Tailscale 等常使用）
+  #    不属于 RFC 1918 局域网，但同样是非公网地址。
+  # ---------------------------------------------------------------------------
   - IP-CIDR,100.64.0.0/10,no-resolve
 
   # ---------------------------------------------------------------------------
-  # 6. LAN-scope broadcast / multicast traffic
-  #    Covers IPv4 local-control and administratively scoped multicast,
-  #    plus common IPv6 local/site-scope multicast groups (mDNS, LLMNR, etc.).
+  # 6. 局域网范围内的广播 / 组播流量
+  #    覆盖 IPv4 本地控制与管理范围组播，以及常见的 IPv6 本地 / 站点范围组播
+  #    （mDNS、LLMNR 等）。
   # ---------------------------------------------------------------------------
   - IP-CIDR,224.0.0.0/24,no-resolve
   - IP-CIDR,239.0.0.0/8,no-resolve
@@ -51,7 +53,7 @@ payload:
   - IP-CIDR6,ff08::/16,no-resolve
 
   # ---------------------------------------------------------------------------
-  # 7. Common local hostnames / special-use names
+  # 7. 常见本地主机名 / 特殊用途域名
   # ---------------------------------------------------------------------------
   - DOMAIN,localhost
   - DOMAIN-SUFFIX,localhost
@@ -65,7 +67,7 @@ payload:
   - DOMAIN-SUFFIX,example
 
   # ---------------------------------------------------------------------------
-  # 8. Common router / gateway / AP management names
+  # 8. 常见路由器 / 网关 / AP 管理域名
   # ---------------------------------------------------------------------------
   - DOMAIN,router.asus.com
   - DOMAIN,asusrouter.com
@@ -94,7 +96,7 @@ payload:
   - DOMAIN,setmeup.arubanetworks.com
 
   # ---------------------------------------------------------------------------
-  # 9. Local / discovery / device-service domains
+  # 9. 本地 / 发现 / 设备服务相关域名
   # ---------------------------------------------------------------------------
   - DOMAIN,local.adguard.org
   - DOMAIN,localhost.weixin.qq.com
@@ -106,9 +108,9 @@ payload:
   - DOMAIN-SUFFIX,plex.direct
 
   # ---------------------------------------------------------------------------
-  # 10. Reverse DNS zones for private / local address ranges
+  # 10. 私有 / 本地地址段的反向解析区域（in-addr.arpa / ip6.arpa）
   # ---------------------------------------------------------------------------
-  # IPv4 loopback, RFC1918, link-local
+  # IPv4 回环、RFC1918、链路本地
   - DOMAIN-SUFFIX,127.in-addr.arpa
   - DOMAIN-SUFFIX,10.in-addr.arpa
   - DOMAIN-SUFFIX,16.172.in-addr.arpa
@@ -130,7 +132,7 @@ payload:
   - DOMAIN-SUFFIX,168.192.in-addr.arpa
   - DOMAIN-SUFFIX,254.169.in-addr.arpa
 
-  # IPv6 loopback, ULA (fc00::/7), and link-local (fe80::/10)
+  # IPv6 回环（::1）、ULA（fc00::/7）、链路本地（fe80::/10）、组播（ff00::/8）
   - DOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
   - DOMAIN-SUFFIX,c.f.ip6.arpa
   - DOMAIN-SUFFIX,d.f.ip6.arpa
@@ -138,11 +140,12 @@ payload:
   - DOMAIN-SUFFIX,9.e.f.ip6.arpa
   - DOMAIN-SUFFIX,a.e.f.ip6.arpa
   - DOMAIN-SUFFIX,b.e.f.ip6.arpa
+  - DOMAIN-SUFFIX,f.f.ip6.arpa
 
   # ---------------------------------------------------------------------------
-  # 11. Optional: uncomment only if you use these extra services
+  # 11. 可选：仅在确实使用这些服务时取消注释
   # ---------------------------------------------------------------------------
-  # Carrier-grade NAT reverse-DNS zones (100.64.0.0/10 is enabled above).
+  # 运营商级 NAT 反向解析区域（上方已启用 100.64.0.0/10 地址段）。
   # - DOMAIN-SUFFIX,64.100.in-addr.arpa
   # - DOMAIN-SUFFIX,65.100.in-addr.arpa
   # - DOMAIN-SUFFIX,66.100.in-addr.arpa
@@ -207,5 +210,5 @@ payload:
   # - DOMAIN-SUFFIX,125.100.in-addr.arpa
   # - DOMAIN-SUFFIX,126.100.in-addr.arpa
   # - DOMAIN-SUFFIX,127.100.in-addr.arpa
-  # Tailscale MagicDNS suffix: enable if you want tailnet names to bypass proxy.
+  # Tailscale MagicDNS 后缀：希望 tailnet 域名直连时再取消注释。
   # - DOMAIN-SUFFIX,ts.net
