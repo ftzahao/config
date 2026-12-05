@@ -113,6 +113,9 @@ rule-providers:
     interval: 86400
 
 rules:
+  - IP-CIDR,127.0.0.0/8,DIRECT
+  - IP-CIDR6,::1/128,DIRECT
+  - DOMAIN,localhost,DIRECT
   - RULE-SET,FtzahaoDirect,DIRECT
   - RULE-SET,Apple,DIRECT
   - RULE-SET,Alibaba,DIRECT
