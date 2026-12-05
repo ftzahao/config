@@ -52,11 +52,6 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
-  Lan:
-    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Lan/Lan.yaml
-    behavior: classical
-    format: yaml
-    interval: 86400
   Telegram:
     url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Telegram/Telegram.yaml
     behavior: classical
@@ -129,7 +124,6 @@ rules: #!replace
   - RULE-SET,OpenAI,OpenAI
   - RULE-SET,Claude,Claude
   - RULE-SET,Meta,Meta
-  - RULE-SET,Lan,DIRECT
   - GEOIP,LAN,DIRECT
   - GEOSITE,CN,DIRECT
   - GEOIP,CN,DIRECT,no-resolve
@@ -148,8 +142,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Telegram
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosTelegram.png
     type: select
@@ -163,8 +157,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Youtube
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstYoutube.png
     type: select
@@ -178,8 +172,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Twitter
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosX.png
     type: select
@@ -193,8 +187,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: TikTok
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosTiktokIcon.png
     type: select
@@ -208,8 +202,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Netflix
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstNetflix.png
     type: select
@@ -223,8 +217,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Disney
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstDisneyPlus.png
     type: select
@@ -238,8 +232,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Spotify
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosSpotifyIcon.png
     type: select
@@ -253,8 +247,8 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Steam
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstSteam.png
     type: select
@@ -268,36 +262,38 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: OpenAI
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstChatgpt.png
     type: select
     proxies:
+      - 美国
       - 默认
       - 自动选择
-      - 美国
       - 日本
       - 新加坡
       - 台湾
       - 香港
       - 韩国
       - 马来西亚
-      - DIRECT
-      - REJECT
+      - 直接连接
+      - 拒绝连接
   - name: Claude
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstClaude.png
     type: select
     proxies:
+      - 美国
       - 默认
       - 自动选择
-      - 美国
       - 日本
       - 新加坡
       - 台湾
       - 香港
       - 韩国
       - 马来西亚
+      - 直接连接
+      - 拒绝连接
   - name: Meta
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosMetaIcon.png
     type: select
@@ -311,84 +307,105 @@ proxy-groups: #!replace
       - 香港
       - 韩国
       - 马来西亚
+      - 直接连接
+      - 拒绝连接
   - name: 美国
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/CircleFlagsUs.png
     type: url-test
     include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
     filter: (?i)(美国|美[利联]|🇺🇸|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美|(^|[^a-z])(us|usa|united states|america)([^a-z]|$))
     hidden: true
+    include-all-providers: true
   - name: 日本
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/CircleFlagsJp.png
     type: url-test
     include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
     filter: (?i)(日本|🇯🇵|东京|大阪|日[系本]|(^|[^a-z])(jp|japan|jpn)([^a-z]|$))
     hidden: true
+    include-all-providers: true
   - name: 新加坡
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/CircleFlagsSg.png
     type: url-test
     include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
     filter: (?i)(新加坡|狮城|🇸🇬|(^|[^a-z])(sg|sgp|singapore)([^a-z]|$))
     hidden: true
+    include-all-providers: true
   - name: 台湾
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/CircleFlagsTw.png
     type: url-test
     include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
     filter: (?i)(台湾|台北|台中|台南|新北|高雄|🇹🇼|(^|[^a-z])(tw|taiwan)([^a-z]|$))
     hidden: true
+    include-all-providers: true
   - name: 香港
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/CircleFlagsHk.png
     type: url-test
     include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
     filter: (?i)(香港|🇭🇰|(^|[^a-z])(hk|hong ?kong)([^a-z]|$))
     hidden: true
+    include-all-providers: true
   - name: 韩国
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/CircleFlagsKr.png
     type: url-test
     include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
     filter: (?i)(韩|韓|首尔|首爾|seoul|서울|한국|🇰🇷|(^|[^a-z])(kr|kor|korea)([^a-z]|$))
     hidden: true
+    include-all-providers: true
   - name: 马来西亚
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/CircleFlagsMy.png
     type: url-test
     include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
     filter: (?i)(马来西亚|馬來西亞|马来(?:西亚)?|馬來(?:西亞)?|Malaysia|Kuala\s*Lumpur|吉隆坡|🇲🇾)
     hidden: true
+    include-all-providers: true
   - name: 自动选择
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/StreamlineStickiesColorCompass1Duo.png
     type: url-test
-    include-all: true
-    interval: 120
+    interval: 300
     tolerance: 50
     lazy: true
-    filter: (?i)^(?!.*(剩余|有效期|到期|流量|重置|套餐|用量|官网|网址|网站|客服|邮箱|邮件|群组|频道|订阅|机场|购买|会员|工单|公告|预警|跑路|说明|教程|负载|维护|反馈|测速|仪表盘|导航|镜像|天气|时间|Telegram|TG|电报|星云)).*$
+    proxies:
+      - 美国
+      - 马来西亚
+      - 韩国
+      - 香港
+      - 台湾
+      - 新加坡
+      - 日本
     hidden: true
   - name: 其他信息
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/StreamlineStickiesColorOnlineInformationDuo.png
     type: select
     include-all: true
     filter: (?i)(剩余|有效期|到期|流量|重置|套餐|用量|官网|网址|网站|客服|邮箱|邮件|群组|频道|订阅|机场|购买|会员|工单|公告|预警|跑路|说明|教程|负载|维护|反馈|测速|仪表盘|导航|镜像|天气|时间|Telegram|TG|电报|星云)
-
-script:
-  shortcuts:
-    quic: network == 'udp' and dst_port == 443
+  - name: 直接连接
+    type: select
+    hidden: true
+    proxies:
+      - DIRECT
+  - name: 拒绝连接
+    type: select
+    hidden: true
+    proxies:
+      - REJECT
