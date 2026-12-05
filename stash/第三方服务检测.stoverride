@@ -33,7 +33,7 @@ tiles:
     collapsed: true
     title: "Disney+"
     content: 检测中...
-    icon: sparkles
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstDisneyPlus.png
     backgroundColor: "#113CCF"
     url: https://www.disneyplus.com
     timeout: 15
@@ -63,7 +63,7 @@ tiles:
     collapsed: true
     title: "Instagram"
     content: 检测中...
-    icon: camera.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SkillIconsInstagram.png
     backgroundColor: "#E1306C"
     url: https://www.instagram.com
     timeout: 15
@@ -144,7 +144,7 @@ tiles:
     collapsed: true
     title: "Facebook"
     content: 检测中...
-    icon: person.2.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoFacebook.png
     backgroundColor: "#0866FF"
     url: https://www.facebook.com
     timeout: 15
@@ -174,7 +174,7 @@ tiles:
     collapsed: true
     title: "Twitch"
     content: 检测中...
-    icon: video.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoTwitch.png
     backgroundColor: "#9146FF"
     url: https://www.twitch.tv
     timeout: 15
@@ -195,7 +195,7 @@ tiles:
     collapsed: true
     title: "Grok"
     content: 检测中...
-    icon: sparkle
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoGrok.png
     backgroundColor: "#1A1A1A"
     url: https://grok.com
     timeout: 15
@@ -205,7 +205,7 @@ tiles:
     collapsed: true
     title: "xAI"
     content: 检测中...
-    icon: brain.head.profile
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoXai.png
     backgroundColor: "#1A1A1A"
     url: https://x.ai
     timeout: 15
@@ -236,7 +236,7 @@ tiles:
     collapsed: true
     title: "HBO Max"
     content: 检测中...
-    icon: play.rectangle.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoHbo.png
     backgroundColor: "#002BE7"
     url: https://www.max.com
     timeout: 15
@@ -246,7 +246,7 @@ tiles:
     collapsed: true
     title: "Prime Video"
     content: 检测中...
-    icon: play.tv.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoPrimevideo.png
     backgroundColor: "#00A8E1"
     url: https://www.primevideo.com
     timeout: 15
@@ -256,7 +256,7 @@ tiles:
     collapsed: true
     title: "Hulu"
     content: 检测中...
-    icon: tv.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoHulu.png
     backgroundColor: "#1CE783"
     url: https://www.hulu.com
     timeout: 15
@@ -266,7 +266,7 @@ tiles:
     collapsed: true
     title: "Apple Music"
     content: 检测中...
-    icon: music.note.list
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoApplemusic.png
     backgroundColor: "#FA243C"
     url: https://music.apple.com
     timeout: 15
@@ -276,7 +276,7 @@ tiles:
     collapsed: true
     title: "哔哩哔哩"
     content: 检测中...
-    icon: play.tv
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoBilibili.png
     backgroundColor: "#00A1D6"
     url: https://www.bilibili.com
     timeout: 15
@@ -286,7 +286,7 @@ tiles:
     collapsed: true
     title: "爱奇艺"
     content: 检测中...
-    icon: play.tv.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoIqiyi.png
     backgroundColor: "#00BE06"
     url: https://www.iqiyi.com
     timeout: 15
@@ -307,7 +307,7 @@ tiles:
     collapsed: true
     title: "Steam"
     content: 检测中...
-    icon: gamecontroller.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstSteam.png
     backgroundColor: "#1B2838"
     url: https://store.steampowered.com
     timeout: 15
@@ -337,7 +337,7 @@ tiles:
     collapsed: true
     title: "Wikipedia"
     content: 检测中...
-    icon: book.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoWikipedia.png
     backgroundColor: "#000000"
     url: https://www.wikipedia.org
     timeout: 15
@@ -347,7 +347,7 @@ tiles:
     collapsed: true
     title: "Spotify Web"
     content: 检测中...
-    icon: music.note.house.fill
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosSpotifyIcon.png
     backgroundColor: "#1DB954"
     url: https://open.spotify.com
     timeout: 15
@@ -358,7 +358,7 @@ tiles:
     collapsed: true
     title: "YouTube (移动端)"
     content: 检测中...
-    icon: iphone
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstYoutube.png
     backgroundColor: "#FF0000"
     url: https://m.youtube.com
     timeout: 15
@@ -368,7 +368,7 @@ tiles:
     collapsed: true
     title: "Google (日本)"
     content: 检测中...
-    icon: magnifyingglass
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosGoogleIcon.png
     backgroundColor: "#4285F4"
     url: https://www.google.co.jp
     timeout: 15

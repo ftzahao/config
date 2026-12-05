@@ -141,9 +141,9 @@ function failureDone(reason) {
   } else if (reason === "status") {
     $done({ content: text("接口异常", "Bad Response"), backgroundColor: "#FF9500" })
   } else if (reason === "badjson") {
-    $done({ content: text("无效 JSON", "Invalid JSON"), backgroundColor: "#C44" })
+    $done({ content: text("无效 JSON", "Invalid JSON"), backgroundColor: "#FF3B30" })
   } else if (reason === "baddata") {
-    $done({ content: text("无效数据", "Invalid Data"), backgroundColor: "#C44" })
+    $done({ content: text("无效数据", "Invalid Data"), backgroundColor: "#FF3B30" })
   } else if (reason === "empty" || reason === "noresponse") {
     $done({ content: text("无响应", "No Response"), backgroundColor: "#FF9500" })
   } else if (reason === "badbody") {
@@ -181,12 +181,12 @@ async function main() {
     const brdText = isBrd === null ? unknown : text(isBrd ? "广播" : "原生", isBrd ? "Broadcast" : "Native")
 
     // 颜色逻辑：绿 → 黄 → 红
-    let color = "#88A788"
+    let color = "#34C759"
     if ((isRes === true && isBrd === true) || (isRes === false && isBrd === false)) {
-      color = "#D4A017"
+      color = "#FF9500"
     }
     if (isRes === false && isBrd === true) {
-      color = "#C44"
+      color = "#FF3B30"
     }
     // 有字段缺失时颜色没有依据，用中性色
     if (isRes === null || isBrd === null) {
@@ -247,6 +247,6 @@ async function main() {
   main()
     .then((_) => {})
     .catch((error) => {
-      $done({ content: text("脚本错误", "Script Error"), backgroundColor: "#C44" })
+      $done({ content: text("脚本错误", "Script Error"), backgroundColor: "#FF3B30" })
     })
 })()

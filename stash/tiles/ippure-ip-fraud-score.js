@@ -141,9 +141,9 @@ function failureDone(reason) {
   } else if (reason === "status") {
     $done({ content: text("接口异常", "Bad Response"), backgroundColor: "#FF9500" })
   } else if (reason === "badjson") {
-    $done({ content: text("无效 JSON", "Invalid JSON"), backgroundColor: "#C44" })
+    $done({ content: text("无效 JSON", "Invalid JSON"), backgroundColor: "#FF3B30" })
   } else if (reason === "baddata") {
-    $done({ content: text("无效数据", "Invalid Data"), backgroundColor: "#C44" })
+    $done({ content: text("无效数据", "Invalid Data"), backgroundColor: "#FF3B30" })
   } else if (reason === "empty" || reason === "noresponse") {
     $done({ content: text("无响应", "No Response"), backgroundColor: "#FF9500" })
   } else if (reason === "badbody") {
@@ -183,16 +183,16 @@ async function main() {
     }
 
     // 风险颜色：绿 → 黄 → 红 + 文案
-    let color = "#88A788" // 默认低风险（绿色）
+    let color = "#34C759" // 默认低风险（绿色）
     let levelZh = "低风险"
     let levelEn = "Low Risk"
 
     if (score >= 40 && score < 70) {
-      color = "#D4A017" // 中风险（黄色）
+      color = "#FF9500" // 中风险（黄色）
       levelZh = "中风险"
       levelEn = "Medium Risk"
     } else if (score >= 70) {
-      color = "#C44" // 高风险（红色）
+      color = "#FF3B30" // 高风险（红色）
       levelZh = "高风险"
       levelEn = "High Risk"
     }
@@ -235,6 +235,6 @@ async function main() {
   main()
     .then((_) => {})
     .catch((error) => {
-      $done({ content: text("脚本错误", "Script Error"), backgroundColor: "#C44" })
+      $done({ content: text("脚本错误", "Script Error"), backgroundColor: "#FF3B30" })
     })
 })()

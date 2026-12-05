@@ -141,9 +141,9 @@ function failureDone(reason) {
   } else if (reason === "status") {
     $done({ content: text("接口异常", "Bad Response"), backgroundColor: "#FF9500" })
   } else if (reason === "badjson") {
-    $done({ content: text("无效 JSON", "Invalid JSON"), backgroundColor: "#C44" })
+    $done({ content: text("无效 JSON", "Invalid JSON"), backgroundColor: "#FF3B30" })
   } else if (reason === "baddata") {
-    $done({ content: text("无效数据", "Invalid Data"), backgroundColor: "#C44" })
+    $done({ content: text("无效数据", "Invalid Data"), backgroundColor: "#FF3B30" })
   } else if (reason === "empty" || reason === "noresponse") {
     $done({ content: text("无响应", "No Response"), backgroundColor: "#FF9500" })
   } else if (reason === "badbody") {
@@ -171,7 +171,7 @@ async function main() {
     if (!location) location = text("未知区域", "Unknown")
     if (!org) org = text("未知运营商", "Unknown")
 
-    $done({ content: `${location} - ${org}`, backgroundColor: "#88A788" })
+    $done({ content: `${location} - ${org}`, backgroundColor: "#34C759" })
     return
   }
 
@@ -201,13 +201,13 @@ async function main() {
   if (!org) org = text("未知运营商", "Unknown")
 
   // 文案必须标明数据来源：用户以为看的是 IPPure，实际是降级源，不能混为一谈
-  $done({ content: `${location} - ${org} (ip-api)`, backgroundColor: "#D4A017" })
+  $done({ content: `${location} - ${org} (ip-api)`, backgroundColor: "#FF9500" })
 }
 
 ;(async () => {
   main()
     .then((_) => {})
     .catch((error) => {
-      $done({ content: text("脚本错误", "Script Error"), backgroundColor: "#C44" })
+      $done({ content: text("脚本错误", "Script Error"), backgroundColor: "#FF3B30" })
     })
 })()
