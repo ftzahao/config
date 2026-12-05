@@ -5,7 +5,7 @@ const UA =
 // HBO Max 已并入 max.com，但品牌迁移期两边并存：实测 max.com 会 301 到 hbomax.com。
 // 跨域跳转的两端都属于这个服务，两个域名必须同时在白名单里，否则正常迁移会被误判成「被拦截」。
 const DOMAINS = ["max.com", "hbomax.com"]
-const COLOR = "#002BE7"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

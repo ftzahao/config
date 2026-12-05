@@ -4,7 +4,7 @@ const UA = "Stash/1.0 CFNetwork"
 // ---- 本脚本配置 ----
 // 只放 facebook.com：400 时用同域 favicon 复查，fbcdn.net 等静态域不参与落地判定。
 const DOMAINS = ["facebook.com"]
-const COLOR = "#0866FF"
+const COLOR = "#34C759"
 
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」

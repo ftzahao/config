@@ -7,7 +7,7 @@ const UA =
 // 允许出现的业务域名：youtube.com 用来放行 www./m. 之间的同品牌跨子域跳转，
 // youtu.be 是分享短链、googlevideo.com 是视频 CDN，都属于 YouTube 自家落地目标。
 const DOMAINS = ["youtube.com", "youtu.be", "googlevideo.com"]
-const COLOR = "#FF0000"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

@@ -6,7 +6,7 @@ const UA =
 // 端点选 JSON（/pypi/pip/json）而不是首页 HTML：体积可控、不受前端改版影响，
 // 代价是 200 不代表内容可信 —— 被中间设备改写成 HTML 时必须判「异常」。
 const DOMAINS = ["pypi.org", "pythonhosted.org"]
-const COLOR = "#3775A9"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

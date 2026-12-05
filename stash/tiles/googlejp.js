@@ -5,7 +5,7 @@ const UA =
 // 允许出现的业务域名：google.co.jp 的 /generate_204 有时会 30x 到同域的 /、/webhp，
 // 只有跳到 google.co.jp 之外的域名才说明被地区重定向或劫持。
 const DOMAINS = ["google.co.jp"]
-const COLOR = "#4285F4"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

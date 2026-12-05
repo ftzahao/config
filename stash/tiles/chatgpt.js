@@ -102,7 +102,7 @@ function doneByRegion(country) {
     $done({ content: text("被封锁", "Blocked") + " (" + country + ")", backgroundColor: "#FF3B30" })
     return
   }
-  $done({ content: text("可用", "Available") + " (" + country + ")", backgroundColor: "#10A37F" })
+  $done({ content: text("可用", "Available") + " (" + country + ")", backgroundColor: "#34C759" })
 }
 
 async function main() {

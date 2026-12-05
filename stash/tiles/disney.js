@@ -274,12 +274,12 @@ async function main() {
   if (country) {
     $done({
       content: (isChinese() ? "可用 (" : "Available (") + String(country).toUpperCase() + ")",
-      backgroundColor: "#113CCF"
+      backgroundColor: "#34C759"
     })
     return
   }
 
-  $done({ content: isChinese() ? "可用" : "Available", backgroundColor: "#113CCF" })
+  $done({ content: isChinese() ? "可用" : "Available", backgroundColor: "#34C759" })
 }
 
 ;(async () => {

@@ -150,7 +150,7 @@ async function main() {
     return
   }
 
-  $done({ content: text("可用", "Available") + " (" + country + ")", backgroundColor: "#4285F4" })
+  $done({ content: text("可用", "Available") + " (" + country + ")", backgroundColor: "#34C759" })
 }
 
 ;(async () => {

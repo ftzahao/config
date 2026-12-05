@@ -6,7 +6,7 @@ const UA =
 // （x.ai 的产品入口与 accounts.x.ai 的登录链路最终都落到 grok.com），任一落点都说明请求
 // 没有被地区重定向或劫持，因此这里把两个域名都放进白名单。grok.js 反过来也一样，这是刻意为之。
 const DOMAINS = ["x.ai", "grok.com"]
-const COLOR = "#1A1A1A"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

@@ -170,7 +170,7 @@ async function main() {
       return
     }
 
-    $done({ content: isChinese() ? "可用" : "Available", backgroundColor: "#0F1419" })
+    $done({ content: isChinese() ? "可用" : "Available", backgroundColor: "#34C759" })
     return
   }
 

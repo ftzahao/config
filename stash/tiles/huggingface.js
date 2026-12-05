@@ -5,7 +5,7 @@ const UA =
 // 允许出现的业务域名：huggingface.co 的首页、模型页、登录页都在同一域，
 // 裸域与 www. 都按后缀匹配，避免把自家跳转误判成拦截。
 const DOMAINS = ["huggingface.co"]
-const COLOR = "#FFD21E"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

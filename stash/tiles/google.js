@@ -106,7 +106,7 @@ async function main() {
   const body = String(data || "")
 
   if (status === 204) {
-    $done({ content: text("可用", "Available"), backgroundColor: "#4285F4" })
+    $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
     return
   }
 

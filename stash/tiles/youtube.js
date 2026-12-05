@@ -137,7 +137,7 @@ async function main() {
   // 拿不到国家码不代表不可用（YouTube 会改版），只是少显示地区
   $done({
     content: text("可用", "Available") + (country ? " (" + country + ")" : ""),
-    backgroundColor: "#FF0000"
+    backgroundColor: "#34C759"
   })
 }
 

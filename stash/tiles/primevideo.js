@@ -6,7 +6,7 @@ const UA =
 // 地区重定向/登录跳转常落在 amazon.com / amazon.co.jp。三个域名都必须在白名单里，
 // 否则这些同服务的跳转会被当成「被拦截」。
 const DOMAINS = ["primevideo.com", "amazon.com", "amazon.co.jp"]
-const COLOR = "#00A8E1"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

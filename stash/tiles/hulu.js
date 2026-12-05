@@ -7,7 +7,7 @@ const UA =
 // 因此 disneyplus.com 必须在白名单里，否则真实网络下会把「正常合并」误报成「被拦截」。
 // （同域跳到 /welcome 的形态同时存在，白名单一并覆盖。）
 const DOMAINS = ["hulu.com", "disneyplus.com"]
-const COLOR = "#1CE783"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

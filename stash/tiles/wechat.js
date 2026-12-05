@@ -5,7 +5,7 @@ const UA =
 // 微信官网在 weixin.qq.com，海外入口是 wechat.com（同一产品的两个品牌域名），
 // 跨境访问时可能在两者之间跳转；两个域名都必须在白名单里，否则正常跳转会被误判成「被拦截」。
 const DOMAINS = ["weixin.qq.com", "wechat.com"]
-const COLOR = "#07C160"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

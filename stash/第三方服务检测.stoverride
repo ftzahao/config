@@ -34,7 +34,7 @@ tiles:
     title: "Disney+"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstDisneyPlus.png
-    backgroundColor: "#113CCF"
+    backgroundColor: "#8E8E93"
     url: https://www.disneyplus.com
     timeout: 15
 
@@ -44,7 +44,7 @@ tiles:
     title: "Spotify"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosSpotifyIcon.png
-    backgroundColor: "#1DB954"
+    backgroundColor: "#8E8E93"
     url: https://www.spotify.com
     timeout: 15
 
@@ -54,7 +54,7 @@ tiles:
     title: "X"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosX.png
-    backgroundColor: "#0F1419"
+    backgroundColor: "#8E8E93"
     url: https://x.com
     timeout: 15
 
@@ -64,7 +64,7 @@ tiles:
     title: "Instagram"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SkillIconsInstagram.png
-    backgroundColor: "#E1306C"
+    backgroundColor: "#8E8E93"
     url: https://www.instagram.com
     timeout: 15
 
@@ -74,7 +74,7 @@ tiles:
     title: "TikTok"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosTiktokIcon.png
-    backgroundColor: "#000000"
+    backgroundColor: "#8E8E93"
     url: https://www.tiktok.com
     timeout: 15
 
@@ -84,7 +84,7 @@ tiles:
     title: "Google"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosGoogleIcon.png
-    backgroundColor: "#4285F4"
+    backgroundColor: "#8E8E93"
     url: https://www.google.com
     timeout: 15
 
@@ -94,7 +94,7 @@ tiles:
     title: "Claude"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosClaudeIcon.png
-    backgroundColor: "#D97757"
+    backgroundColor: "#8E8E93"
     url: https://claude.ai
     timeout: 15
 
@@ -104,7 +104,7 @@ tiles:
     title: "Gemini"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/VscodeIconsFileTypeGemini.png
-    backgroundColor: "#4285F4"
+    backgroundColor: "#8E8E93"
     url: https://gemini.google.com
     timeout: 15
 
@@ -114,7 +114,7 @@ tiles:
     title: "ChatGPT"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstChatgptLight.png
-    backgroundColor: "#10A37F"
+    backgroundColor: "#8E8E93"
     url: https://chatgpt.com
     timeout: 15
 
@@ -124,7 +124,7 @@ tiles:
     title: "YouTube"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstYoutube.png
-    backgroundColor: "#FF0000"
+    backgroundColor: "#8E8E93"
     url: https://www.youtube.com
     timeout: 15
 
@@ -134,7 +134,7 @@ tiles:
     title: "Netflix"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstNetflix.png
-    backgroundColor: "#E50914"
+    backgroundColor: "#8E8E93"
     url: https://www.netflix.com
     timeout: 15
 
@@ -145,7 +145,7 @@ tiles:
     title: "Facebook"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoFacebook.png
-    backgroundColor: "#0866FF"
+    backgroundColor: "#8E8E93"
     url: https://www.facebook.com
     timeout: 15
 
@@ -155,7 +155,7 @@ tiles:
     title: "Threads"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosThreadsIcon.png
-    backgroundColor: "#000000"
+    backgroundColor: "#8E8E93"
     url: https://www.threads.com
     timeout: 15
 
@@ -165,7 +165,7 @@ tiles:
     title: "Reddit"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosRedditIcon.png
-    backgroundColor: "#FF4500"
+    backgroundColor: "#8E8E93"
     url: https://www.reddit.com
     timeout: 15
 
@@ -175,7 +175,7 @@ tiles:
     title: "Twitch"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoTwitch.png
-    backgroundColor: "#9146FF"
+    backgroundColor: "#8E8E93"
     url: https://www.twitch.tv
     timeout: 15
 
@@ -185,7 +185,7 @@ tiles:
     title: "Discord"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SkillIconsDiscord.png
-    backgroundColor: "#5865F2"
+    backgroundColor: "#8E8E93"
     url: https://discord.com
     timeout: 15
 
@@ -196,7 +196,7 @@ tiles:
     title: "Grok"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoGrok.png
-    backgroundColor: "#1A1A1A"
+    backgroundColor: "#8E8E93"
     url: https://grok.com
     timeout: 15
 
@@ -206,7 +206,7 @@ tiles:
     title: "xAI"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoXai.png
-    backgroundColor: "#1A1A1A"
+    backgroundColor: "#8E8E93"
     url: https://x.ai
     timeout: 15
 
@@ -216,7 +216,7 @@ tiles:
     title: "GitHub Copilot"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGithubcopilot.png
-    backgroundColor: "#24292F"
+    backgroundColor: "#8E8E93"
     url: https://github.com/features/copilot
     timeout: 15
 
@@ -226,7 +226,7 @@ tiles:
     title: "Hugging Face"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconHuggingface.png
-    backgroundColor: "#FFD21E"
+    backgroundColor: "#8E8E93"
     url: https://huggingface.co
     timeout: 15
 
@@ -237,7 +237,7 @@ tiles:
     title: "HBO Max"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoHbo.png
-    backgroundColor: "#002BE7"
+    backgroundColor: "#8E8E93"
     url: https://www.max.com
     timeout: 15
 
@@ -247,7 +247,7 @@ tiles:
     title: "Prime Video"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoPrimevideo.png
-    backgroundColor: "#00A8E1"
+    backgroundColor: "#8E8E93"
     url: https://www.primevideo.com
     timeout: 15
 
@@ -257,7 +257,7 @@ tiles:
     title: "Hulu"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoHulu.png
-    backgroundColor: "#1CE783"
+    backgroundColor: "#8E8E93"
     url: https://www.hulu.com
     timeout: 15
 
@@ -267,7 +267,7 @@ tiles:
     title: "Apple Music"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoApplemusic.png
-    backgroundColor: "#FA243C"
+    backgroundColor: "#8E8E93"
     url: https://music.apple.com
     timeout: 15
 
@@ -277,7 +277,7 @@ tiles:
     title: "哔哩哔哩"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoBilibili.png
-    backgroundColor: "#00A1D6"
+    backgroundColor: "#8E8E93"
     url: https://www.bilibili.com
     timeout: 15
 
@@ -287,7 +287,7 @@ tiles:
     title: "爱奇艺"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoIqiyi.png
-    backgroundColor: "#00BE06"
+    backgroundColor: "#8E8E93"
     url: https://www.iqiyi.com
     timeout: 15
 
@@ -297,7 +297,7 @@ tiles:
     title: "微信"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstWechat.png
-    backgroundColor: "#07C160"
+    backgroundColor: "#8E8E93"
     url: https://weixin.qq.com
     timeout: 15
 
@@ -308,7 +308,7 @@ tiles:
     title: "Steam"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstSteam.png
-    backgroundColor: "#1B2838"
+    backgroundColor: "#8E8E93"
     url: https://store.steampowered.com
     timeout: 15
 
@@ -318,7 +318,7 @@ tiles:
     title: "PyPI"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosPypi.png
-    backgroundColor: "#3775A9"
+    backgroundColor: "#8E8E93"
     url: https://pypi.org
     timeout: 15
 
@@ -328,7 +328,7 @@ tiles:
     title: "npm"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosNpmIcon.png
-    backgroundColor: "#CB3837"
+    backgroundColor: "#8E8E93"
     url: https://www.npmjs.com
     timeout: 15
 
@@ -338,7 +338,7 @@ tiles:
     title: "Wikipedia"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoWikipedia.png
-    backgroundColor: "#000000"
+    backgroundColor: "#8E8E93"
     url: https://www.wikipedia.org
     timeout: 15
 
@@ -348,7 +348,7 @@ tiles:
     title: "Spotify Web"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosSpotifyIcon.png
-    backgroundColor: "#1DB954"
+    backgroundColor: "#8E8E93"
     url: https://open.spotify.com
     timeout: 15
 
@@ -359,7 +359,7 @@ tiles:
     title: "YouTube (移动端)"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstYoutube.png
-    backgroundColor: "#FF0000"
+    backgroundColor: "#8E8E93"
     url: https://m.youtube.com
     timeout: 15
 
@@ -369,7 +369,7 @@ tiles:
     title: "Google (日本)"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosGoogleIcon.png
-    backgroundColor: "#4285F4"
+    backgroundColor: "#8E8E93"
     url: https://www.google.co.jp
     timeout: 15
 
@@ -379,7 +379,7 @@ tiles:
     title: "Reddit (JSON)"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosRedditIcon.png
-    backgroundColor: "#FF4500"
+    backgroundColor: "#8E8E93"
     url: https://www.reddit.com
     timeout: 15
 

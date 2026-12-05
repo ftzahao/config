@@ -5,7 +5,7 @@ const UA =
 // 允许出现的业务域名：Web Player 在 open.spotify.com，账号/营销页在 www./accounts. 子域，
 // 三者同属 spotify.com —— 跳到别的域就是被运营商量子劫持的信号，要判被拦截。
 const DOMAINS = ["spotify.com"]
-const COLOR = "#1DB954"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

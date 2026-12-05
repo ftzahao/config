@@ -3,7 +3,7 @@ const UA =
 // ---- 本脚本配置 ----
 // redd.it 是短链域（分享链接的落地点），跳到它上面不算被拦。
 const DOMAINS = ["reddit.com", "redd.it"]
-const COLOR = "#FF4500"
+const COLOR = "#34C759"
 
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」

@@ -6,7 +6,7 @@ const UA =
 // 注意：首页的地区路由是**跳语言子域**（zh.wikipedia.org），不是路径前缀，
 // 因此 regionOfPath 取不到东西，正常情况只显示「可用」、不带 (REGION)。
 const DOMAINS = ["wikipedia.org", "wikimedia.org"]
-const COLOR = "#000000"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

@@ -147,13 +147,13 @@ async function main() {
   if (full.region) {
     $done({
       content: (isChinese() ? "无限制 (" : "Full (") + full.region + ")",
-      backgroundColor: "#E50914"
+      backgroundColor: "#34C759"
     })
     return
   }
 
   if (full.ok) {
-    $done({ content: isChinese() ? "无限制" : "Full", backgroundColor: "#E50914" })
+    $done({ content: isChinese() ? "无限制" : "Full", backgroundColor: "#34C759" })
     return
   }
 

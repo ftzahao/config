@@ -5,7 +5,7 @@ const UA =
 // 允许出现的业务域名：商店与社区是两个主域，登录/购买链路都会在两个域之间跳。
 // 部分地区 store.steampowered.com 会 302 到同域 ?cc=cn，那是地区路由，不是拦截。
 const DOMAINS = ["steampowered.com", "steamcommunity.com"]
-const COLOR = "#1B2838"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

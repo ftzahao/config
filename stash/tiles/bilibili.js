@@ -6,7 +6,7 @@ const UA =
 // 它属于同一服务的跳转，不能当「被拦截」。港澳台站点走 /hk/、/tw/，
 // 首段正好是两字母地区码，按 §2 会显示成「可用 (HK)」「可用 (TW)」——这是预期行为，不是误报。
 const DOMAINS = ["bilibili.com", "b23.tv"]
-const COLOR = "#00A1D6"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

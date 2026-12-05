@@ -5,7 +5,7 @@ const UA =
 // 允许出现的业务域名：Copilot 的功能页挂在 github.com/features/copilot，
 // 未登录时还会跳到 github.com/login、github.com/join 等同域路径，按后缀匹配即可。
 const DOMAINS = ["github.com"]
-const COLOR = "#24292F"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

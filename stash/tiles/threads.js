@@ -3,7 +3,7 @@ const UA =
 // ---- 本脚本配置 ----
 // threads.net 是 Meta 的另一条业务域名（分享短链可能落到它上面），一并放行。
 const DOMAINS = ["threads.com", "threads.net"]
-const COLOR = "#000000"
+const COLOR = "#34C759"
 
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」

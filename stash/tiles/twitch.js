@@ -3,7 +3,7 @@ const UA =
 // ---- 本脚本配置 ----
 // 只放 twitch.tv：主播页、账号页都是 twitch.tv 下的同域路径。
 const DOMAINS = ["twitch.tv"]
-const COLOR = "#9146FF"
+const COLOR = "#34C759"
 
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」

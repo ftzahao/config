@@ -184,12 +184,12 @@ async function main() {
     if (region) {
       $done({
         content: (isChinese() ? "可用 (" : "Available (") + region + ")",
-        backgroundColor: "#E1306C"
+        backgroundColor: "#34C759"
       })
       return
     }
 
-    $done({ content: isChinese() ? "可用" : "Available", backgroundColor: "#E1306C" })
+    $done({ content: isChinese() ? "可用" : "Available", backgroundColor: "#34C759" })
     return
   }
 

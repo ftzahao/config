@@ -12,7 +12,7 @@ const UA =
 // 允许出现的业务域名：store.epicgames.com 未登录时可能 30x 到 www.epicgames.com 自家站点，
 // epicgames.dev 是 Epic 在线服务的 API 域；只有跳到这两个之外的域名才判被地区重定向。
 const DOMAINS = ["epicgames.com", "epicgames.dev"]
-const COLOR = "#2A2A2A"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

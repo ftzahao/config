@@ -6,7 +6,7 @@ const UA =
 // 落到 accounts.x.ai），任一落点都说明请求没有被地区重定向或劫持，所以两个域名都进白名单。
 // xai.js 反向包含同样的两项，这是刻意的。
 const DOMAINS = ["grok.com", "x.ai"]
-const COLOR = "#1A1A1A"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

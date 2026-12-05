@@ -6,7 +6,7 @@ const UA =
 // 首页类请求偶尔会跳到 old.reddit.com、www.reddit.com、i.redd.it 这些子域，
 // 都属于 Reddit 自家落地目标；只有跳到这两个之外的域名才判被地区重定向。
 const DOMAINS = ["reddit.com", "redd.it"]
-const COLOR = "#FF4500"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

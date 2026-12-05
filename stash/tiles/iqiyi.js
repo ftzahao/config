@@ -5,7 +5,7 @@ const UA =
 // 爱奇艺主站只有 iqiyi.com 一个域名；海外版（iq.com）是另一个品牌，不算同服务跳转，
 // 所以不列进来 —— 从 iqiyi.com 跳到 iq.com 说明出口被识别成海外，应当暴露出来。
 const DOMAINS = ["iqiyi.com"]
-const COLOR = "#00BE06"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

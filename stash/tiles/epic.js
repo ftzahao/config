@@ -6,7 +6,7 @@ const UA =
 // 实测（2026-10-18）store.epicgames.com 在 KR/JP 出口恒 403 —— 无挑战特征时必须判「受限」，
 // 而不是「被拦截」，只有真的带挑战页特征才判被拦截。
 const DOMAINS = ["epicgames.com", "epicgames.dev"]
-const COLOR = "#2A2A2A"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500

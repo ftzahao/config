@@ -11,7 +11,7 @@ const UA =
 // apple.com 列在白名单：Apple 自家页面之间有大量同品牌跳转（同域子域 / apple.com 主站），
 // 这些是正常落地而不是地区重定向。
 const DOMAINS = ["music.apple.com", "apple.com"]
-const COLOR = "#FA243C"
+const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 2500
