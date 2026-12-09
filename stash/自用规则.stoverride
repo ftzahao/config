@@ -161,6 +161,36 @@ proxy-groups: #!replace
       - 马来西亚
       - 直接连接
       - 拒绝连接
+  - name: Google
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGoogle.png
+    type: select
+    proxies:
+      - 默认
+      - 自动选择
+      - 美国
+      - 日本
+      - 新加坡
+      - 台湾
+      - 香港
+      - 韩国
+      - 马来西亚
+      - 直接连接
+      - 拒绝连接
+  - name: Gemini
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGemini.png
+    type: select
+    proxies:
+      - 默认
+      - 自动选择
+      - 美国
+      - 日本
+      - 新加坡
+      - 台湾
+      - 香港
+      - 韩国
+      - 马来西亚
+      - 直接连接
+      - 拒绝连接
   - name: Youtube
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstYoutube.png
     type: select
@@ -298,36 +328,6 @@ proxy-groups: #!replace
       - 拒绝连接
   - name: Meta
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosMetaIcon.png
-    type: select
-    proxies:
-      - 默认
-      - 自动选择
-      - 美国
-      - 日本
-      - 新加坡
-      - 台湾
-      - 香港
-      - 韩国
-      - 马来西亚
-      - 直接连接
-      - 拒绝连接
-  - name: Google
-    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGoogle.png
-    type: select
-    proxies:
-      - 默认
-      - 自动选择
-      - 美国
-      - 日本
-      - 新加坡
-      - 台湾
-      - 香港
-      - 韩国
-      - 马来西亚
-      - 直接连接
-      - 拒绝连接
-  - name: Gemini
-    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGemini.png
     type: select
     proxies:
       - 默认
