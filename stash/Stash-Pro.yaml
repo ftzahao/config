@@ -101,6 +101,16 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
+  Google:
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Google/Google.yaml
+    behavior: classical
+    format: yaml
+    interval: 86400
+  Gemini:
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Stash/Gemini/Gemini.yaml
+    behavior: classical
+    format: yaml
+    interval: 86400
 
 rules:
   - RULE-SET,AHaoDirect,DIRECT
@@ -119,6 +129,8 @@ rules:
   - RULE-SET,OpenAI,OpenAI
   - RULE-SET,Claude,Claude
   - RULE-SET,Meta,Meta
+  - RULE-SET,Google,Google
+  - RULE-SET,Gemini,Gemini
   - GEOIP,LAN,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,默认
@@ -290,6 +302,36 @@ proxy-groups:
       - 拒绝连接
   - name: Meta
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosMetaIcon.png
+    type: select
+    proxies:
+      - 默认
+      - 自动选择
+      - 美国
+      - 日本
+      - 新加坡
+      - 台湾
+      - 香港
+      - 韩国
+      - 马来西亚
+      - 直接连接
+      - 拒绝连接
+  - name: Google
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGoogle.png
+    type: select
+    proxies:
+      - 默认
+      - 自动选择
+      - 美国
+      - 日本
+      - 新加坡
+      - 台湾
+      - 香港
+      - 韩国
+      - 马来西亚
+      - 直接连接
+      - 拒绝连接
+  - name: Gemini
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGemini.png
     type: select
     proxies:
       - 默认
