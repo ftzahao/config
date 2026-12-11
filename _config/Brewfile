@@ -1,14 +1,15 @@
-tap "getnotchnook/v2"
+tap "chen08209/tap", trusted: true
+tap "ftzahao/tap", trusted: true
+tap "getnotchnook/v2", trusted: true
+tap "l0ng-ai/tap", trusted: { casks: ["openidea"] }
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
 # Cross-platform make
 brew "cmake"
-# Documentation for CMake
-brew "cmake-docs"
+# CLI tool for Amazon ECS and AWS Fargate
+brew "copilot"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@4"
-# Dependency manager for Cocoa projects
-brew "cocoapods"
 # Distributed revision control system
 brew "git"
 # GNU Privacy Guard (OpenPGP)
@@ -19,8 +20,6 @@ brew "helm"
 brew "kubernetes-cli"
 # Deep clean and optimize your Mac
 brew "mole"
-# CLI proxy to minimize LLM token consumption
-brew "rtk"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Formatting technology for Swift source code
@@ -29,8 +28,6 @@ brew "swift-format"
 brew "zinit"
 # Display management tool
 cask "betterdisplay"
-# 3D creation suite
-cask "blender"
 # Web browser focusing on privacy
 cask "brave-browser"
 # Tool to remove unnecessary files and folders from disk
@@ -43,31 +40,32 @@ cask "coteditor"
 cask "dbx"
 # Plugin-based AI agent desktop application
 cask "deepseek-harness"
+# Teamwork app by Alibaba Group
+cask "dingtalk"
 # Downloads videos from different websites
 cask "downie"
 # Create dynamic wallpapers
 cask "equinox"
+# Monospaced coding font with CJK glyphs and Nerd Fonts icons
 cask "font-maple-mono-nf-cn"
-# Web browser
-cask "google-chrome"
+# Homebrew's official GUI
+cask "homebrew-app"
 # File archiver
 cask "keka"
+# Container runtime that runs Docker images in a Linux VM
+cask "kiri"
 # Launchpad alternative
 cask "launchos"
-# Markdown previewer with bundled Quick Look extension
-cask "markdown-preview"
 # Deep clean, analyze, and optimize app
 cask "mole-app"
-# Notch workspace
-cask "getnotchnook/v2/notchnook-v2", trusted: true
+# SSH and SFTP client
+cask "motty"
 # Organise all your reference images in one place
 cask "ogdesign-eagle"
-# Second-display utility for iPhone and iPad over USB and Wi-Fi
-cask "opendisplay"
-# Receiver that turns a computer into a second display for OpenDisplay
-cask "opendisplay-receiver"
 # LLM server built on MLX
 cask "osaurus"
+# Virtual machine manager that AI agents can control
+cask "osmates"
 # Desktop virtualization software
 cask "parallels"
 # Converts and edits video, audio or image files
@@ -78,16 +76,12 @@ cask "popclip"
 cask "proxyman"
 # Clears caches and junk files by moving them to the Trash
 cask "purge"
-# Instant messaging tool
-cask "qq"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # Photoshop alternative
 cask "robbietilton-compositor"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
-# SSH and SFTP client
-cask "shellrs"
-# Music app
-cask "sodamusic"
 # Network tool based on Clash
 cask "stash"
 # Video game digital distribution service
@@ -128,6 +122,7 @@ vscode "hverlin.mise-vscode"
 vscode "keyshout.sqlite-db-viewer"
 vscode "llvm-vs-code-extensions.lldb-dap"
 vscode "lokalise.i18n-ally"
+vscode "ms-azuretools.vscode-containers"
 vscode "ms-ceintl.vscode-language-pack-zh-hans"
 vscode "ms-python.debugpy"
 vscode "ms-python.python"
@@ -135,11 +130,9 @@ vscode "ms-python.vscode-pylance"
 vscode "ms-python.vscode-python-envs"
 vscode "openai.chatgpt"
 vscode "openai.codex-audio"
-vscode "oven.bun-vscode"
 vscode "pflannery.vscode-versionlens"
 vscode "rust-lang.rust-analyzer"
 vscode "subframe7536.codeimg"
 vscode "swiftlang.swift-vscode"
 vscode "tombi-toml.tombi"
-vscode "vscode-icons-team.vscode-icons"
 vscode "vue.volar"

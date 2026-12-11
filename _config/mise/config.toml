@@ -26,6 +26,7 @@ node = "latest"
 "npm:nrm" = "latest"
 "npm:skills" = "latest"
 oha = "latest"
+pi = "latest"
 "pipx:hf" = "latest"
 pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
 pnpm = "latest"
@@ -39,7 +40,6 @@ watchexec = "latest"
 witr = "latest"
 xcbeautify = "latest"
 xcodegen = "latest"
-yarn = "latest"
 yq = "latest"
 
 [settings]
@@ -62,7 +62,7 @@ env_conf_d = true
 
 [env]
 _.file = { paths = ["~/.config/zsh/.env"], tools = true }
-_.path = ["~/.local/bin"]
+_.path = ["~/.local/bin", "~/.kiri/bin", "~/.omlx/bin", "~/.dbx/bin"]
 
 [dotfiles]
 "~/.zshenv" = ".dotfiles/.zshenv"
@@ -73,18 +73,32 @@ _.path = ["~/.local/bin"]
 "~/.gitignore_global" = ".dotfiles/.gitignore_global"
 
 [shell_alias]
-mise-update = "mise self-update && mise cache clear && mise upgrade --prune"  # 更新 mise 的包以及自身到最新版本
-brew-update = "brew update && brew upgrade --greedy && brew cleanup --prune 0"  # 更新 Homebrew 包并清理旧版本
-buz = "brew uninstall --zap"  # 卸载 Homebrew 包并清理相关文件
-bi = "brew install"  # 安装 Homebrew 包
-binfo = "brew info"  # 显示 Homebrew 包的信息
-dns-update = "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"  # 清理 DNS 缓存
-ip-local = "ipconfig getifaddr en0"  # 本机 IP 地址（局域网）
-ip-v4-public = "curl -fsL 4.ipcheck.ing/geo | yq --output-format yaml"  # 获取本机 IPv4 地址（公网）
-ip-v6-public = "curl -fsL 6.ipcheck.ing/geo | yq --output-format yaml"  # 获取本机 IPv6 地址（公网，强制 IPv6 出口）
-ip-net-public = "curl -fsL 64.ipcheck.ing/geo | yq --output-format yaml"  # 获取本机优先网络出口的 IP 地址（公网）
-cdr = 'cd "$(git rev-parse --show-toplevel)"'  # 切换到 Git 仓库的根目录
-dsstore-clean = "find . -name '.DS_Store' -type f -delete"  # 清理 .DS_Store 文件
+# 更新 mise 的包以及自身到最新版本
+mise-update = "mise self-update && mise cache clear && mise upgrade --prune"
+# 更新 Homebrew 包并清理旧版本
+brew-update = "brew update && brew upgrade --greedy && brew cleanup --prune 0"
+# 卸载 Homebrew 包并清理相关文件
+buz = "brew uninstall --zap"
+# 安装 Homebrew 包
+bi = "brew install"
+# 显示 Homebrew 包的信息
+binfo = "brew info"
+# 清理 DNS 缓存
+dns-update = "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
+# 本机 IP 地址（局域网）
+ip-local = "ipconfig getifaddr en0"
+# 获取本机 IPv4 地址（公网）
+ip-v4-public = "curl -fsL 4.ipcheck.ing/geo | yq --output-format yaml"
+# 获取本机 IPv6 地址（公网，强制 IPv6 出口）
+ip-v6-public = "curl -fsL 6.ipcheck.ing/geo | yq --output-format yaml"
+# 获取本机优先网络出口的 IP 地址（公网）
+ip-net-public = "curl -fsL 64.ipcheck.ing/geo | yq --output-format yaml"
+# 切换到 Git 仓库的根目录
+cdr = 'cd "$(git rev-parse --show-toplevel)"'
+# 清理 .DS_Store 文件
+dsstore-clean = "find . -name '.DS_Store' -type f -delete"
+# 列出所有已安装的 Homebrew 包
+brews = '( formulae="$(brew leaves | xargs brew deps --installed --for-each)"; casks="$(brew list --cask 2>/dev/null)"; blue="$(tput setaf 4)"; bold="$(tput bold)"; off="$(tput sgr0)"; echo "${blue}==>${off} ${bold}Formulae${off}"; echo "${formulae}" | sed "s/^\(.*\):\(.*\)$/\1${blue}\2${off}/"; echo "\n${blue}==>${off} ${bold}Casks${off}\n${casks}" )'
 
 [hooks]
 postinstall = "misecompsync --new-only --shell zsh"
