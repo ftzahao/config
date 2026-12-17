@@ -1,0 +1,532 @@
+name: 第三方服务可用性检测
+category: 规则集
+desc: 第三方服务可用性检测
+icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/avatar.png
+
+tiles:
+  - name: IPPure-IP-Info
+    interval: 1800
+    title: IPPure IP Info
+    content: 检测中...
+    icon: https://ippure.com/logo.png
+    collapsed: true
+    url: https://ippure.com
+
+  - name: IPPure-IP-Fraud-Score
+    interval: 1800
+    title: IPPure IP Fraud Score
+    content: 检测中...
+    icon: https://ippure.com/logo.png
+    collapsed: true
+    url: https://ippure.com
+
+  - name: IPPure-IP-Native-Check
+    interval: 1800
+    title: IPPure IP Native Check
+    content: 检测中...
+    icon: https://ippure.com/logo.png
+    collapsed: true
+    url: https://ippure.com
+
+  - name: Check_DisneyPlus
+    interval: 1800
+    collapsed: true
+    title: "Disney+"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstDisneyPlus.png
+    backgroundColor: "#8E8E93"
+    url: https://www.disneyplus.com
+    timeout: 15
+
+  - name: Check_Spotify
+    interval: 1800
+    collapsed: true
+    title: "Spotify"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosSpotifyIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.spotify.com
+    timeout: 15
+
+  - name: Check_X
+    interval: 1800
+    collapsed: true
+    title: "X"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosX.png
+    backgroundColor: "#8E8E93"
+    url: https://x.com
+    timeout: 15
+
+  - name: Check_Instagram
+    interval: 1800
+    collapsed: true
+    title: "Instagram"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SkillIconsInstagram.png
+    backgroundColor: "#8E8E93"
+    url: https://www.instagram.com
+    timeout: 15
+
+  - name: Check_TikTok
+    interval: 1800
+    collapsed: true
+    title: "TikTok"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosTiktokIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.tiktok.com
+    timeout: 15
+
+  - name: Check_Google
+    interval: 1800
+    collapsed: true
+    title: "Google"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosGoogleIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.google.com
+    timeout: 15
+
+  - name: Check_Claude
+    interval: 1800
+    collapsed: true
+    title: "Claude"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosClaudeIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://claude.ai
+    timeout: 15
+
+  - name: Check_Gemini
+    interval: 1800
+    collapsed: true
+    title: "Gemini"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/VscodeIconsFileTypeGemini.png
+    backgroundColor: "#8E8E93"
+    url: https://gemini.google.com
+    timeout: 15
+
+  - name: Check_ChatGPT
+    interval: 1800
+    collapsed: true
+    title: "ChatGPT"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstChatgptLight.png
+    backgroundColor: "#8E8E93"
+    url: https://chatgpt.com
+    timeout: 15
+
+  - name: Check_YouTube
+    interval: 1800
+    collapsed: true
+    title: "YouTube"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstYoutube.png
+    backgroundColor: "#8E8E93"
+    url: https://www.youtube.com
+    timeout: 15
+
+  - name: Check_Netflix
+    interval: 1800
+    collapsed: true
+    title: "Netflix"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstNetflix.png
+    backgroundColor: "#8E8E93"
+    url: https://www.netflix.com
+    timeout: 15
+
+  # ---------- 社交与直播 ----------
+  - name: Check_Facebook
+    interval: 1800
+    collapsed: true
+    title: "Facebook"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoFacebook.png
+    backgroundColor: "#8E8E93"
+    url: https://www.facebook.com
+    timeout: 15
+
+  - name: Check_Threads
+    interval: 1800
+    collapsed: true
+    title: "Threads"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosThreadsIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.threads.com
+    timeout: 15
+
+  - name: Check_Reddit
+    interval: 1800
+    collapsed: true
+    title: "Reddit"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosRedditIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.reddit.com
+    timeout: 15
+
+  - name: Check_Twitch
+    interval: 1800
+    collapsed: true
+    title: "Twitch"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoTwitch.png
+    backgroundColor: "#8E8E93"
+    url: https://www.twitch.tv
+    timeout: 15
+
+  - name: Check_Discord
+    interval: 1800
+    collapsed: true
+    title: "Discord"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SkillIconsDiscord.png
+    backgroundColor: "#8E8E93"
+    url: https://discord.com
+    timeout: 15
+
+  # ---------- AI 服务 ----------
+  - name: Check_Grok
+    interval: 1800
+    collapsed: true
+    title: "Grok"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoGrok.png
+    backgroundColor: "#8E8E93"
+    url: https://grok.com
+    timeout: 15
+
+  - name: Check_xAI
+    interval: 1800
+    collapsed: true
+    title: "xAI"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoXai.png
+    backgroundColor: "#8E8E93"
+    url: https://x.ai
+    timeout: 15
+
+  - name: Check_Copilot
+    interval: 1800
+    collapsed: true
+    title: "GitHub Copilot"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGithubcopilot.png
+    backgroundColor: "#8E8E93"
+    url: https://github.com/features/copilot
+    timeout: 15
+
+  - name: Check_HuggingFace
+    interval: 1800
+    collapsed: true
+    title: "Hugging Face"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconHuggingface.png
+    backgroundColor: "#8E8E93"
+    url: https://huggingface.co
+    timeout: 15
+
+  # ---------- 流媒体与国内服务 ----------
+  - name: Check_HBO
+    interval: 1800
+    collapsed: true
+    title: "HBO Max"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoHbo.png
+    backgroundColor: "#8E8E93"
+    url: https://www.max.com
+    timeout: 15
+
+  - name: Check_PrimeVideo
+    interval: 1800
+    collapsed: true
+    title: "Prime Video"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoPrimevideo.png
+    backgroundColor: "#8E8E93"
+    url: https://www.primevideo.com
+    timeout: 15
+
+  - name: Check_Hulu
+    interval: 1800
+    collapsed: true
+    title: "Hulu"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoHulu.png
+    backgroundColor: "#8E8E93"
+    url: https://www.hulu.com
+    timeout: 15
+
+  - name: Check_AppleMusic
+    interval: 1800
+    collapsed: true
+    title: "Apple Music"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoApplemusic.png
+    backgroundColor: "#8E8E93"
+    url: https://music.apple.com
+    timeout: 15
+
+  - name: Check_Bilibili
+    interval: 1800
+    collapsed: true
+    title: "哔哩哔哩"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoBilibili.png
+    backgroundColor: "#8E8E93"
+    url: https://www.bilibili.com
+    timeout: 15
+
+  - name: Check_iQIYI
+    interval: 1800
+    collapsed: true
+    title: "爱奇艺"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoIqiyi.png
+    backgroundColor: "#8E8E93"
+    url: https://www.iqiyi.com
+    timeout: 15
+
+  - name: Check_WeChat
+    interval: 1800
+    collapsed: true
+    title: "微信"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstWechat.png
+    backgroundColor: "#8E8E93"
+    url: https://weixin.qq.com
+    timeout: 15
+
+  # ---------- 开发与游戏 ----------
+  - name: Check_Steam
+    interval: 1800
+    collapsed: true
+    title: "Steam"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstSteam.png
+    backgroundColor: "#8E8E93"
+    url: https://store.steampowered.com
+    timeout: 15
+
+  - name: Check_PyPI
+    interval: 1800
+    collapsed: true
+    title: "PyPI"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosPypi.png
+    backgroundColor: "#8E8E93"
+    url: https://pypi.org
+    timeout: 15
+
+  - name: Check_NPM
+    interval: 1800
+    collapsed: true
+    title: "npm"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosNpmIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.npmjs.com
+    timeout: 15
+
+  - name: Check_Wikipedia
+    interval: 1800
+    collapsed: true
+    title: "Wikipedia"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoWikipedia.png
+    backgroundColor: "#8E8E93"
+    url: https://www.wikipedia.org
+    timeout: 15
+
+  - name: Check_SpotifyWeb
+    interval: 1800
+    collapsed: true
+    title: "Spotify Web"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosSpotifyIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://open.spotify.com
+    timeout: 15
+
+  # ---------- 补充探测口径 ----------
+  - name: Check_YouTubeMobile
+    interval: 1800
+    collapsed: true
+    title: "YouTube (移动端)"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/SelfhstYoutube.png
+    backgroundColor: "#8E8E93"
+    url: https://m.youtube.com
+    timeout: 15
+
+  - name: Check_GoogleJP
+    interval: 1800
+    collapsed: true
+    title: "Google (日本)"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosGoogleIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.google.co.jp
+    timeout: 15
+
+  - name: Check_RedditAPI
+    interval: 1800
+    collapsed: true
+    title: "Reddit (JSON)"
+    content: 检测中...
+    icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogosRedditIcon.png
+    backgroundColor: "#8E8E93"
+    url: https://www.reddit.com
+    timeout: 15
+
+script-providers:
+  IPPure-IP-Info:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/ippure-ip-info.js
+    path: ippure/ip-info.js
+    interval: 86400
+  IPPure-IP-Fraud-Score:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/ippure-ip-fraud-score.js
+    path: ippure/ip-fraud-score.js
+    interval: 86400
+  IPPure-IP-Native-Check:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/ippure-ip-native-check.js
+    path: ippure/ip-native-check.js
+    interval: 86400
+  Check_DisneyPlus:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/disney.js
+    interval: 86400
+  Check_Spotify:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/spotify.js
+    interval: 86400
+  Check_X:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/x.js
+    interval: 86400
+  Check_Instagram:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/instagram.js
+    interval: 86400
+  Check_TikTok:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/tiktok.js
+    interval: 86400
+  Check_Google:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/google.js
+    interval: 86400
+  Check_Claude:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/claude.js
+    interval: 86400
+  Check_Gemini:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/gemini.js
+    interval: 86400
+  Check_ChatGPT:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/chatgpt.js
+    interval: 86400
+  Check_YouTube:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/youtube.js
+    interval: 86400
+  Check_Netflix:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/netflix.js
+    interval: 86400
+
+  # ---------- 社交与直播 ----------
+  Check_Facebook:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/facebook.js
+    interval: 86400
+
+  Check_Threads:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/threads.js
+    interval: 86400
+
+  Check_Reddit:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/reddit.js
+    interval: 86400
+
+  Check_Twitch:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/twitch.js
+    interval: 86400
+
+  Check_Discord:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/discord.js
+    interval: 86400
+
+  # ---------- AI 服务 ----------
+  Check_Grok:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/grok.js
+    interval: 86400
+
+  Check_xAI:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/xai.js
+    interval: 86400
+
+  Check_Copilot:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/copilot.js
+    interval: 86400
+
+  Check_HuggingFace:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/huggingface.js
+    interval: 86400
+
+  # ---------- 流媒体与国内服务 ----------
+  Check_HBO:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/hbo.js
+    interval: 86400
+
+  Check_PrimeVideo:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/primevideo.js
+    interval: 86400
+
+  Check_Hulu:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/hulu.js
+    interval: 86400
+
+  Check_AppleMusic:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/apple-music.js
+    interval: 86400
+
+  Check_Bilibili:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/bilibili.js
+    interval: 86400
+
+  Check_iQIYI:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/iqiyi.js
+    interval: 86400
+
+  Check_WeChat:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/wechat.js
+    interval: 86400
+
+  # ---------- 开发与游戏 ----------
+  Check_Steam:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/steam.js
+    interval: 86400
+
+  Check_PyPI:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/pypi.js
+    interval: 86400
+
+  Check_NPM:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/npm.js
+    interval: 86400
+
+  Check_Wikipedia:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/wikipedia.js
+    interval: 86400
+
+  Check_SpotifyWeb:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/spotify_web.js
+    interval: 86400
+
+  # ---------- 补充探测口径 ----------
+  Check_YouTubeMobile:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/youtube_mobile.js
+    interval: 86400
+
+  Check_GoogleJP:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/googlejp.js
+    interval: 86400
+
+  Check_RedditAPI:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/reddit_api.js
+    interval: 86400

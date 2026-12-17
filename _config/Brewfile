@@ -1,0 +1,171 @@
+tap "chen08209/tap", trusted: true
+tap "fayazara/tap", trusted: true
+tap "ftzahao/tap", trusted: true
+tap "getnotchnook/v2", trusted: true
+tap "l0ng-ai/tap", trusted: true
+tap "metasequoiaime/tap", trusted: { casks: ["msime"] }
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Cross-platform make
+brew "cmake"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@4"
+# Power of curl, ease of use of httpie
+brew "curlie"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# Kubernetes package manager
+brew "helm"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
+# Fast and powerful Git hooks manager for any type of projects
+brew "lefthook"
+# High performance static file server
+brew "miniserve"
+# Simple tool to make locally trusted development certificates
+brew "mkcert"
+# Deep clean and optimize your Mac
+brew "mole"
+# HTTP load generator, inspired by rakyll/hey with tui animation
+brew "oha"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Cross-shell prompt for astronauts
+brew "starship"
+# Formatting technology for Swift source code
+brew "swift-format"
+# Program that allows you to count code, quickly
+brew "tokei"
+# Why is this running?
+brew "witr"
+# Little beautifier tool for xcodebuild
+brew "xcbeautify"
+# Generate your Xcode project from a spec file and your folder structure
+brew "xcodegen"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
+# Flexible and fast Zsh plugin manager
+brew "zinit"
+# Display management tool
+cask "betterdisplay"
+# Web browser focusing on privacy
+cask "brave-browser"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
+# Tool to remove unnecessary files and folders from disk
+cask "cleanmymac"
+# Screen capturing tool
+cask "cleanshot"
+# Database management tool
+cask "dbx"
+# Plugin-based AI agent desktop application
+cask "deepseek-harness"
+# Teamwork app by Alibaba Group
+cask "dingtalk"
+# Downloads videos from different websites
+cask "downie"
+# Create dynamic wallpapers
+cask "equinox"
+# Monospaced coding font with CJK glyphs and Nerd Fonts icons
+cask "font-maple-mono-nf-cn"
+# Homebrew's official GUI
+cask "homebrew-app"
+# File archiver
+cask "keka"
+# Container runtime that runs Docker images in a Linux VM
+cask "kiri"
+# Launchpad alternative
+cask "launchos"
+# Deep clean, analyze, and optimize app
+cask "mole-app"
+# SSH and SFTP client
+cask "motty"
+# Notch workspace
+cask "getnotchnook/v2/notchnook-v2", trusted: true
+# Organise all your reference images in one place
+cask "ogdesign-eagle"
+# LLM server built on MLX
+cask "osaurus"
+# Virtual machine manager that AI agents can control
+cask "osmates"
+# Desktop virtualization software
+cask "parallels"
+# Converts and edits video, audio or image files
+cask "permute"
+# Used to access context-specific actions when text is selected
+cask "popclip"
+# HTTP debugging proxy
+cask "proxyman"
+# Clears caches and junk files by moving them to the Trash
+cask "purge"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
+# Photoshop alternative
+cask "robbietilton-compositor"
+# Tool that provides consistent, highly configurable symbols for apps
+cask "sf-symbols"
+# Network tool based on Clash
+cask "stash"
+# Video game digital distribution service
+cask "steam"
+# Quicklook extension for source files
+cask "syntax-highlight"
+# Native database client for many database types
+cask "tablepro"
+# Messaging app with a focus on speed and security
+cask "telegram"
+# Cloud video conferencing
+cask "tencent-meeting"
+# Configurable document editor that supports Markdown
+cask "typora"
+# Open-source code editor
+cask "visual-studio-code"
+# Free messaging and calling application
+cask "wechat"
+# Wechat DevTools for Official Account and Mini Program development
+cask "wechatwebdevtools"
+# Messaging and calling application
+cask "wechatwork"
+# Multiplayer code editor
+cask "zed"
+vscode "alefragnani.project-manager"
+vscode "antfu.iconify"
+vscode "antfu.unocss"
+vscode "antfu.x18n"
+vscode "anthropic.claude-code"
+vscode "dbaeumer.vscode-eslint"
+vscode "eamodio.gitlens"
+vscode "editorconfig.editorconfig"
+vscode "esbenp.prettier-vscode"
+vscode "fanaticpythoner.better-todo-tree"
+vscode "ftzahao.sparrow"
+vscode "github.vscode-pull-request-github"
+vscode "hverlin.mise-vscode"
+vscode "keyshout.sqlite-db-viewer"
+vscode "llvm-vs-code-extensions.lldb-dap"
+vscode "lokalise.i18n-ally"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-ceintl.vscode-language-pack-zh-hans"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-vscode-remote.remote-containers"
+vscode "openai.chatgpt"
+vscode "openai.codex-audio"
+vscode "pflannery.vscode-versionlens"
+vscode "rust-lang.rust-analyzer"
+vscode "subframe7536.codeimg"
+vscode "swiftlang.swift-vscode"
+vscode "tombi-toml.tombi"
+vscode "vue.volar"

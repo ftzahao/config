@@ -1,0 +1,214 @@
+# 名称：Lan
+# 用途：自行维护的本地 / 局域网直连规则集（Stash）
+# 版本：1.0
+# 说明：
+# - 无远程 URL，也不依赖第三方规则集。
+# - 配合 behavior: classical、format: yaml 使用。
+# - 主配置中的 RULE-SET,Lan,DIRECT 引用请放在规则列表靠前位置。
+# - IP-CIDR 条目统一使用 no-resolve，避免为了匹配 CIDR 而额外发起 DNS 查询。
+# - 本文件只写规则本身，不写策略名；直连策略由主配置的 RULE-SET 引用指定。
+
+payload:
+  # ---------------------------------------------------------------------------
+  # 1. 回环地址：仅本机
+  # ---------------------------------------------------------------------------
+  - IP-CIDR,127.0.0.0/8,no-resolve
+  - IP-CIDR6,::1/128,no-resolve
+
+  # ---------------------------------------------------------------------------
+  # 2. 私有 IPv4 网段（RFC 1918）
+  # ---------------------------------------------------------------------------
+  - IP-CIDR,10.0.0.0/8,no-resolve
+  - IP-CIDR,172.16.0.0/12,no-resolve
+  - IP-CIDR,192.168.0.0/16,no-resolve
+
+  # ---------------------------------------------------------------------------
+  # 3. IPv4 / IPv6 链路本地地址
+  # ---------------------------------------------------------------------------
+  - IP-CIDR,169.254.0.0/16,no-resolve
+  - IP-CIDR6,fe80::/10,no-resolve
+
+  # ---------------------------------------------------------------------------
+  # 4. IPv6 唯一本地地址（ULA，fc00::/7）
+  # ---------------------------------------------------------------------------
+  - IP-CIDR6,fc00::/7,no-resolve
+
+  # ---------------------------------------------------------------------------
+  # 5. 共享地址段（RFC 6598，Tailscale 等常使用）
+  #    不属于 RFC 1918 局域网，但同样是非公网地址。
+  # ---------------------------------------------------------------------------
+  - IP-CIDR,100.64.0.0/10,no-resolve
+
+  # ---------------------------------------------------------------------------
+  # 6. 局域网范围内的广播 / 组播流量
+  #    覆盖 IPv4 本地控制与管理范围组播，以及常见的 IPv6 本地 / 站点范围组播
+  #    （mDNS、LLMNR 等）。
+  # ---------------------------------------------------------------------------
+  - IP-CIDR,224.0.0.0/24,no-resolve
+  - IP-CIDR,239.0.0.0/8,no-resolve
+  - IP-CIDR,255.255.255.255/32,no-resolve
+  - IP-CIDR6,ff01::/16,no-resolve
+  - IP-CIDR6,ff02::/16,no-resolve
+  - IP-CIDR6,ff05::/16,no-resolve
+  - IP-CIDR6,ff08::/16,no-resolve
+
+  # ---------------------------------------------------------------------------
+  # 7. 常见本地主机名 / 特殊用途域名
+  # ---------------------------------------------------------------------------
+  - DOMAIN,localhost
+  - DOMAIN-SUFFIX,localhost
+  - DOMAIN-SUFFIX,local
+  - DOMAIN-SUFFIX,lan
+  - DOMAIN-SUFFIX,home.arpa
+  - DOMAIN-SUFFIX,internal
+  - DOMAIN-SUFFIX,localdomain
+  - DOMAIN-SUFFIX,test
+  - DOMAIN-SUFFIX,invalid
+  - DOMAIN-SUFFIX,example
+
+  # ---------------------------------------------------------------------------
+  # 8. 常见路由器 / 网关 / AP 管理域名
+  # ---------------------------------------------------------------------------
+  - DOMAIN,router.asus.com
+  - DOMAIN,asusrouter.com
+  - DOMAIN,www.asusrouter.com
+  - DOMAIN,miwifi.com
+  - DOMAIN,www.miwifi.com
+  - DOMAIN,tplogin.cn
+  - DOMAIN-SUFFIX,tplinkwifi.net
+  - DOMAIN-SUFFIX,tplinkmodem.net
+  - DOMAIN-SUFFIX,tplinkdeco.net
+  - DOMAIN-SUFFIX,tendawifi.com
+  - DOMAIN-SUFFIX,hiwifi.com
+  - DOMAIN-SUFFIX,leike.cc
+  - DOMAIN-SUFFIX,peiluyou.com
+  - DOMAIN-SUFFIX,phicomm.me
+  - DOMAIN-SUFFIX,zte.home
+  - DOMAIN-SUFFIX,router.ctc
+  - DOMAIN-SUFFIX,my.router
+  - DOMAIN-SUFFIX,routerlogin.com
+  - DOMAIN-SUFFIX,routerlogin.net
+  - DOMAIN-SUFFIX,orbilogin.net
+  - DOMAIN-SUFFIX,orbilogin.com
+  - DOMAIN-SUFFIX,fritz.box
+  - DOMAIN-SUFFIX,fritz.nas
+  - DOMAIN,instant.arubanetworks.com
+  - DOMAIN,setmeup.arubanetworks.com
+
+  # ---------------------------------------------------------------------------
+  # 9. 本地 / 发现 / 设备服务相关域名
+  # ---------------------------------------------------------------------------
+  - DOMAIN,local.adguard.org
+  - DOMAIN,localhost.weixin.qq.com
+  - DOMAIN,localhost.work.weixin.qq.com
+  - DOMAIN-SUFFIX,localhost.sec.qq.com
+  - DOMAIN-SUFFIX,localhost.ptlogin2.qq.com
+  - DOMAIN,oasisauth.h3c.com
+  - DOMAIN,kis.v2.scr.kaspersky-labs.com
+  - DOMAIN-SUFFIX,plex.direct
+
+  # ---------------------------------------------------------------------------
+  # 10. 私有 / 本地地址段的反向解析区域（in-addr.arpa / ip6.arpa）
+  # ---------------------------------------------------------------------------
+  # IPv4 回环、RFC1918、链路本地
+  - DOMAIN-SUFFIX,127.in-addr.arpa
+  - DOMAIN-SUFFIX,10.in-addr.arpa
+  - DOMAIN-SUFFIX,16.172.in-addr.arpa
+  - DOMAIN-SUFFIX,17.172.in-addr.arpa
+  - DOMAIN-SUFFIX,18.172.in-addr.arpa
+  - DOMAIN-SUFFIX,19.172.in-addr.arpa
+  - DOMAIN-SUFFIX,20.172.in-addr.arpa
+  - DOMAIN-SUFFIX,21.172.in-addr.arpa
+  - DOMAIN-SUFFIX,22.172.in-addr.arpa
+  - DOMAIN-SUFFIX,23.172.in-addr.arpa
+  - DOMAIN-SUFFIX,24.172.in-addr.arpa
+  - DOMAIN-SUFFIX,25.172.in-addr.arpa
+  - DOMAIN-SUFFIX,26.172.in-addr.arpa
+  - DOMAIN-SUFFIX,27.172.in-addr.arpa
+  - DOMAIN-SUFFIX,28.172.in-addr.arpa
+  - DOMAIN-SUFFIX,29.172.in-addr.arpa
+  - DOMAIN-SUFFIX,30.172.in-addr.arpa
+  - DOMAIN-SUFFIX,31.172.in-addr.arpa
+  - DOMAIN-SUFFIX,168.192.in-addr.arpa
+  - DOMAIN-SUFFIX,254.169.in-addr.arpa
+
+  # IPv6 回环（::1）、ULA（fc00::/7）、链路本地（fe80::/10）、组播（ff00::/8）
+  - DOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
+  - DOMAIN-SUFFIX,c.f.ip6.arpa
+  - DOMAIN-SUFFIX,d.f.ip6.arpa
+  - DOMAIN-SUFFIX,8.e.f.ip6.arpa
+  - DOMAIN-SUFFIX,9.e.f.ip6.arpa
+  - DOMAIN-SUFFIX,a.e.f.ip6.arpa
+  - DOMAIN-SUFFIX,b.e.f.ip6.arpa
+  - DOMAIN-SUFFIX,f.f.ip6.arpa
+
+  # ---------------------------------------------------------------------------
+  # 11. 可选：仅在确实使用这些服务时取消注释
+  # ---------------------------------------------------------------------------
+  # 运营商级 NAT 反向解析区域（上方已启用 100.64.0.0/10 地址段）。
+  # - DOMAIN-SUFFIX,64.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,65.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,66.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,67.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,68.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,69.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,70.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,71.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,72.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,73.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,74.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,75.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,76.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,77.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,78.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,79.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,80.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,81.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,82.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,83.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,84.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,85.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,86.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,87.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,88.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,89.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,90.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,91.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,92.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,93.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,94.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,95.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,96.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,97.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,98.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,99.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,100.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,101.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,102.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,103.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,104.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,105.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,106.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,107.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,108.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,109.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,110.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,111.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,112.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,113.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,114.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,115.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,116.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,117.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,118.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,119.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,120.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,121.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,122.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,123.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,124.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,125.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,126.100.in-addr.arpa
+  # - DOMAIN-SUFFIX,127.100.in-addr.arpa
+  # Tailscale MagicDNS 后缀：希望 tailnet 域名直连时再取消注释。
+  # - DOMAIN-SUFFIX,ts.net

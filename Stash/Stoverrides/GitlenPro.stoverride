@@ -1,0 +1,10 @@
+name: 'Gitlens Pro 解锁'
+category: 规则集
+desc: '解锁 Gitlens Pro，改写用户信息接口。'
+icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/DeviconGitkraken.png
+
+http:
+  mitm:
+    - 'api.gitkraken.dev'
+  body-rewrite:
+    - '^https://api\.gitkraken\.dev/gitlens/checkin response-jq .licenses.effectiveLicenses.["gitlens-advanced"].latestStatus = "active" | .licenses.effectiveLicenses.["gitlens-advanced"].hasPaymentSource = true | .licenses.effectiveLicenses.["gitlens-pro"].hasPaymentSource = true | .licenses.effectiveLicenses.["gitlens-advanced"].latestEndDate = "9999-12-24T06:00:00.000Z" | .licenses.effectiveLicenses.["gitlens-pro"].latestStatus = "active" | .licenses.effectiveLicenses.["gitlens-pro"].latestEndDate = "9999-12-24T06:00:00.000Z" | .licenses.paidLicenses.["gitlens-pro"].latestStatus = "active" | .licenses.paidLicenses.["gitlens-pro"].latestStartDate = "2026-12-10T06:00:14.340Z" | .licenses.paidLicenses.["gitlens-pro"].latestEndDate = "9999-12-24T06:00:00.000Z" | .licenses.paidLicenses.["gitlens-pro"].organizationId = "67813d06bc43312dfa3efc3c" | .licenses.paidLicenses.["gitlens-pro"].hasPaymentSource = true | .licenses.paidLicenses.["gitlens-pro"].reactivationCount = 0'

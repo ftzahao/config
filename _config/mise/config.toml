@@ -1,0 +1,98 @@
+#:tombi toml-version = "v1.1.0"
+#:tombi schema.strict = false
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+aube = "latest"
+bun = "latest"
+cargo-binstall = "latest"
+"cargo:cargo-cache" = "latest"
+claude = "latest"
+codex = "latest"
+copilot = "latest"
+"github:alltuner/mise-completions-sync" = "latest"
+hk = "latest"
+java = "latest"
+node = "latest"
+"npm:@vscode/vsce" = "latest"
+"npm:npkill" = "latest"
+"npm:nrm" = "latest"
+"npm:skills" = "latest"
+"pipx:hf" = "latest"
+pnpm = "latest"
+python = "latest"
+rust = "stable"
+usage = "latest"
+uv = "latest"
+watchexec = "latest"
+
+[settings]
+self_update.auto = true
+auto_install = false
+experimental = true
+idiomatic_version_file_enable_tools = ["node", "python", "ruby", "java"]
+trusted_config_paths = ["/"]
+npm.package_manager = "auto"
+minimum_release_age = "0s"
+fetch_remote_versions_cache = "0s"
+activate_aggressive = false
+system_packages.managers = ["brew", "brew-cask"]
+dotfiles.root = "~/.config/mise/.dotfiles"
+dotfiles.default_mode = "copy"
+env_shell_expand = true
+registry_floating = true
+history.sync = "sync"
+env_conf_d = true
+
+[env]
+_.file = { paths = ["~/.config/zsh/.env"], tools = true }
+_.path = ["~/.local/bin", "~/.kiri/bin", "~/.omlx/bin", "~/.dbx/bin"]
+
+[dotfiles]
+"~/.zshenv" = ".dotfiles/.zshenv"
+"~/.zprofile" = ".dotfiles/.zprofile"
+"~/.zshrc" = ".dotfiles/.zshrc"
+"~/.config/starship.toml" = ".dotfiles/.config/starship.toml"
+"~/.gitconfig" = ".dotfiles/.gitconfig"
+"~/.gitignore_global" = ".dotfiles/.gitignore_global"
+
+[shell_alias]
+# 更新 mise 的包以及自身到最新版本
+mise-update = "mise self-update && mise cache clear && mise upgrade --prune"
+# 更新 Homebrew 包并清理旧版本
+brew-update = "brew update && brew upgrade --greedy && brew cleanup --prune 0"
+# 卸载 Homebrew 包并清理相关文件
+buz = "brew uninstall --zap"
+# 安装 Homebrew 包
+bi = "brew install"
+# 显示 Homebrew 包的信息
+binfo = "brew info"
+# 清理 DNS 缓存
+dns-update = "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
+# 本机 IP 地址（局域网）
+ip-local = "ipconfig getifaddr en0"
+# 获取本机 IPv4 地址（公网）
+ip-v4-public = "curl -fsL 4.ipcheck.ing/geo | yq --output-format yaml"
+# 获取本机 IPv6 地址（公网，强制 IPv6 出口）
+ip-v6-public = "curl -fsL 6.ipcheck.ing/geo | yq --output-format yaml"
+# 获取本机优先网络出口的 IP 地址（公网）
+ip-net-public = "curl -fsL 64.ipcheck.ing/geo | yq --output-format yaml"
+# 切换到 Git 仓库的根目录
+cdr = 'cd "$(git rev-parse --show-toplevel)"'
+# 清理 .DS_Store 文件
+dsstore-clean = "find . -name '.DS_Store' -type f -delete"
+# 列出所有已安装的 Homebrew 包
+brews = '( formulae="$(brew leaves | xargs brew deps --installed --for-each)"; casks="$(brew list --cask 2>/dev/null)"; blue="$(tput setaf 4)"; bold="$(tput bold)"; off="$(tput sgr0)"; echo "${blue}==>${off} ${bold}Formulae${off}"; echo "${formulae}" | sed "s/^\(.*\):\(.*\)$/\1${blue}\2${off}/"; echo "\n${blue}==>${off} ${bold}Casks${off}\n${casks}" )'
+
+[hooks]
+postinstall = "misecompsync --new-only --shell zsh"
+
+[tasks.i-node-14-arm64]
+description = "仅用于安装 arm64 版本的 Node 14（走非官方镜像源）"
+env = { MISE_NODE_MIRROR_URL = "https://raw.githubusercontent.com/ftzahao/node14-apple-silicon-build/refs/heads/master/release/", MISE_NODE_VERIFY = 0 }
+run = "mise install"
+
+[tasks.i-x64]
+description = "安装64位系统的工具包: mise run i-x64 [tool@version]"
+env = { MISE_ARCH = "x86_64" }
+run = "mise install"
