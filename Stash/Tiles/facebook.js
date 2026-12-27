@@ -8,7 +8,7 @@ const COLOR = "#34C759"
 
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -234,8 +234,10 @@ async function main() {
       timeout: 4
     }, remaining)
 
+    // 站点本身是通的（图标 200），只是首页被风控挑了：文案要说成「可达·受限」，
+    // 否则与「Facebook 服务不可用」混淆，用户会误判节点失效。
     if (faviconError) doneNetworkError()
-    else $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+    else $done({ content: text("可达·受限", "Reachable · Restricted"), backgroundColor: "#FF9500" })
     return
   }
 

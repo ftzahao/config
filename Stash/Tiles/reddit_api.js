@@ -9,7 +9,7 @@ const DOMAINS = ["reddit.com", "redd.it"]
 const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -256,8 +256,27 @@ async function main() {
     return
   }
 
+  // Reddit 已于 2026-05 下线「未授权 JSON 访问」：所有 /xxx.json 端点对未带 OAuth
+  // token 的请求一律 403（按 IP 信誉判定，改 User-Agent 无效）。实测 2026-12-27：
+  // www.reddit.com/.json、/r/all/top.json、api.reddit.com 全部 403。
+  // 这不是地区封锁，也不是账号问题，所以文案要说清楚；同时用同域图标复查一次，
+  // 证明 reddit.com 本身是通的（图标 200 = 站点可达，只是 JSON 接口不再对匿名开放）。
   if (status === 403) {
-    $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+    const fav = await request("GET", {
+      url: "https://www.reddit.com/favicon.ico",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    }, TILE_BUDGET_MS)
+
+    const reachable = !fav.error && fav.response && statusOf(fav.response) === 200
+
+    $done({
+      content: reachable
+        ? text("站点可达·JSON 需授权", "Reachable · JSON Needs OAuth")
+        : text("受限", "Restricted"),
+      backgroundColor: reachable ? "#FF9500" : "#FF3B30"
+    })
     return
   }
 

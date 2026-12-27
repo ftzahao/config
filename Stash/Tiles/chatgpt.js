@@ -2,7 +2,7 @@
 const UA = "Stash/1.0 CFNetwork"
 
 // 整个 tile 的 $done 总预算：主探针 + 回退共享，保证「回调永不返回」时也能在预算内收口。
-const TILE_BUDGET_MS = 3000
+const TILE_BUDGET_MS = 8000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -115,7 +115,7 @@ async function main() {
       url: "https://chatgpt.com/cdn-cgi/trace",
       "auto-redirect": false,
       headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-      timeout: 3
+      timeout: 5
     }, TILE_BUDGET_MS)
   )
 
@@ -132,7 +132,7 @@ async function main() {
         url: "https://api.openai.com/cdn-cgi/trace",
         "auto-redirect": false,
         headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-        timeout: 3
+        timeout: 5
       }, remaining)
     )
 

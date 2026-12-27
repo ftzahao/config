@@ -5,7 +5,7 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，

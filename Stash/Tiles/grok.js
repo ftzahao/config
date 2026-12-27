@@ -2,14 +2,14 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 // ---- 本脚本配置 ----
-// 允许出现的业务域名：grok.com 与 x.ai 同属 xAI，两站互相导流（grok.com 的登录/营销链路
-// 落到 accounts.x.ai），任一落点都说明请求没有被地区重定向或劫持，所以两个域名都进白名单。
-// xai.js 反向包含同样的两项，这是刻意的。
+// 允许出现的业务域名：grok.com 与 x.ai 同属 SpaceXSI（原 xAI，2026-10 更名），
+// 两站互相导流（grok.com 的登录/营销链路落到 accounts.x.ai），任一落点都说明请求没有被
+// 地区重定向或劫持，所以两个域名都进白名单。spacexsi.js 反向包含同样的两项，这是刻意的。
 const DOMAINS = ["grok.com", "x.ai"]
 const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，

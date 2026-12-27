@@ -88,7 +88,7 @@ async function main() {
     url: "https://www.youtube.com/premium",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 3
+    timeout: 10
   })
 
   if (error) {

@@ -8,8 +8,22 @@ const UA =
 const DOMAINS = ["primevideo.com", "amazon.com", "amazon.co.jp"]
 const COLOR = "#34C759"
 
+// CloudFront POP（x-amz-cf-pop）→ 国家码：反映客户端实际接入的边缘节点，
+// 也就是代理出口所在地区，用作 tile 的地区后缀。
+const POP_COUNTRY = {
+  SFO: "US", LAX: "US", SEA: "US", PDX: "US", ORD: "US", DFW: "US", ATL: "US", MIA: "US",
+  IAD: "US", JFK: "US", EWR: "US", YYZ: "CA", YUL: "CA", YVR: "CA",
+  LHR: "GB", DUB: "IE", CDG: "FR", PAR: "FR", FRA: "DE", MUC: "DE", AMS: "NL", BRU: "BE",
+  MAD: "ES", BCN: "ES", MIL: "IT", ZRH: "CH", VIE: "AT", CPH: "DK", ARN: "SE", OSL: "NO",
+  HEL: "FI", WAW: "PL", PRG: "CZ", BUD: "HU", IST: "TR", SVO: "RU", DME: "RU",
+  NRT: "JP", KIX: "JP", ICN: "KR", SIN: "SG", HKG: "HK", TPE: "TW", KHH: "TW",
+  BOM: "IN", MAA: "IN", SYD: "AU", MEL: "AU", AKL: "NZ",
+  GRU: "BR", GIG: "BR", SCL: "CL", MEX: "MX", YYZ2: "CA", JNB: "ZA", CPT: "ZA",
+  DXB: "AE", TLV: "IL", BKK: "TH", KUL: "MY", CGK: "ID", MNL: "PH", SGN: "VN"
+}
+
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -116,6 +130,15 @@ function regionOfPath(url) {
   return segments.length ? regionOfSegment(segments[0]) : ""
 }
 
+// 从 x-amz-cf-pop 头解析出口地区：形如 "SFO53-P10" → "SFO" → "US"。
+// 拿不到就返回空串（只显示「可用」，不猜地区）。
+function popRegion(headers) {
+  // POP 形如 "SFO53-P10"：机场三字码后面可能带数字，取前 3 个字母。
+  const raw = String(header(headers, "x-amz-cf-pop") || "").split("-")[0].toUpperCase()
+  const code = raw.match(/^([A-Z]{3})/)
+  return code ? POP_COUNTRY[code[1]] || "" : ""
+}
+
 function doneAvailable(region) {
   $done({
     content: text("可用", "Available") + (region ? " (" + region + ")" : ""),
@@ -145,16 +168,62 @@ function doneError(status) {
   $done({ content: text("错误 (", "Error (") + codeOf(status) + ")", backgroundColor: "#FF9500" })
 }
 
-// 落地域名判定：不跟随重定向，直接看服务端把请求路由到了哪个地区/站点。
-// 实测 primevideo.com 302 到同域 /offers/nonprimehomepage（未订阅入口）——同域跳转是正常落地，
-// 不是封锁；只有跳到 DOMAINS 之外的域名才说明被地区重定向或劫持。
+// Prime Video 的主探针改成站点图标。
+// 实测（2026-12-27）：primevideo.com 首页是 5MB+ 的 SSR 页面，整页下载要 10~20s，
+// 放在 tile 里必然超时 → 长期显示「网络错误」，看不出服务到底通没通。
+// 而 /favicon.ico 是 CloudFront 上的 1KB 静态资源，TTFB < 1s，能真实反映连通性；
+// 同一个响应头里的 x-amz-cf-pop 顺带给出代理出口地区。
+// 首页探针保留为回退：图标被 404/403 时再去看落地页与地区重定向。
 async function main() {
+  const started = Date.now()
+
+  // 探针 1：站点图标（轻量、含 POP 地区信号）
+  const fav = await request("GET", {
+    url: "https://www.primevideo.com/favicon.ico",
+    "auto-redirect": false,
+    headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+    timeout: 5
+  }, TILE_BUDGET_MS)
+
+  if (!fav.error && fav.response) {
+    const status = statusOf(fav.response)
+    const location = String(header(fav.response.headers, "location") || "")
+    const host = hostOf(location)
+
+    if (status === 200) {
+      doneAvailable(popRegion(fav.response.headers))
+      return
+    }
+
+    if (status === 301 || status === 302 || status === 303 || status === 307 || status === 308) {
+      // 跳到陌生域名：被地区重定向 / 被劫持，不能判可用
+      if (host && !isDomain(host)) {
+        doneBlocked(host)
+        return
+      }
+      doneAvailable(popRegion(fav.response.headers))
+      return
+    }
+
+    if (status === 403 || status === 451) {
+      $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+      return
+    }
+  }
+
+  // 探针 2（回退）：落地首页。慢，但能识别地区重定向与封锁文案。
+  const remaining = TILE_BUDGET_MS - (Date.now() - started)
+  if (remaining <= 1000) {
+    doneNetworkError()
+    return
+  }
+
   const { error, response, data } = await request("GET", {
     url: "https://www.primevideo.com/",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
     timeout: 8
-  })
+  }, remaining)
 
   if (error || !response) {
     doneNetworkError()
@@ -202,7 +271,6 @@ async function main() {
     const location = String(header(response.headers, "location") || "")
     const host = hostOf(location)
 
-    // 跳到陌生域名：被地区重定向 / 被劫持，不能判可用
     if (host && !isDomain(host)) {
       doneBlocked(host)
       return

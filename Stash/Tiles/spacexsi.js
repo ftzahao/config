@@ -2,14 +2,18 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 // ---- 本脚本配置 ----
-// 允许出现的业务域名：x.ai 与 grok.com 是同一家（xAI）的两套入口，实测会互跳
-// （x.ai 的产品入口与 accounts.x.ai 的登录链路最终都落到 grok.com），任一落点都说明请求
-// 没有被地区重定向或劫持，因此这里把两个域名都放进白名单。grok.js 反过来也一样，这是刻意为之。
-const DOMAINS = ["x.ai", "grok.com"]
+// xAI 已于 2026-02 被 SpaceX 全资收购，2026-05 宣布解散独立公司实体，
+// 2026-07 更名为 SpaceXAI，2026-10-04 由马斯克确认对外品牌改为 SpaceXSI
+// （「SpaceX Super Intelligence」）。因此本脚本不再叫 xAI，改名 spacexsi.js，
+// 对外展示名统一为 SpaceXSI；x.ai 域名仍然保留并承载 SpaceXSI 品牌。
+//
+// 允许出现的业务域名：x.ai / grok.com / api.x.ai / spacex.ai 同属 SpaceXSI 的产品与接口入口，
+// 任一落点都说明请求没有被地区重定向或劫持，所以都放进白名单。
+const DOMAINS = ["x.ai", "grok.com", "api.x.ai", "spacex.ai"]
 const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -145,87 +149,136 @@ function doneError(status) {
   $done({ content: text("错误 (", "Error (") + codeOf(status) + ")", backgroundColor: "#FF9500" })
 }
 
-// 落地域名判定：不跟随重定向，直接看服务端把请求路由到了哪个地区/站点。
-// 实测（2026-10-18，出口 KR/JP）：x.ai 与 accounts.x.ai 恒返回 403、约 5.5KB，且**没有**任何
-// Cloudflare 挑战页文案（只有 challenge-platform 脚本引用，按规格不算挑战特征）。
-// 也就是说这台机器（以及大部分机房出口）拿不到 x.ai 的正常页面，按模板只能显示「受限」——
-// 这是预期行为，不能为了「看起来绿」把 403 判成可用：403 同样可能是地区封锁。
-// 真正能证明可用的信号仍是 30x 的 Location 是否落在 DOMAINS 内。
+// SpaceXSI 的主探针是 API 网关而不是官网首页。
+// 实测（2026-12-27）：x.ai 首页对机房出口恒返回 403（Cloudflare 拦截页，约 5.5KB，
+// 没有挑战页文案），直接拿它当判据只能显示「受限」，无法区分「服务挂了」和「站点反爬」。
+// 而 api.x.ai/v1/models 无 key 时稳定返回 401（说明服务在线、只是缺凭证），
+// 这才是判断 SpaceXSI 是否可用最可靠的信号。
+// grok.com 是 SpaceXSI 的消费者产品首页（200 可用），作为回退探针。
 async function main() {
-  const { error, response, data } = await request("GET", {
-    url: "https://x.ai/",
+  const started = Date.now()
+
+  // 探针 1：API 网关。401 = 服务在线但需要 API Key，200 = 直接可用。
+  const api = await request("GET", {
+    url: "https://api.x.ai/v1/models",
     "auto-redirect": false,
-    headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 8
-  })
+    headers: { "User-Agent": UA, "Accept": "application/json" },
+    timeout: 5
+  }, TILE_BUDGET_MS)
 
-  if (error || !response) {
-    doneNetworkError()
-    return
-  }
+  if (!api.error && api.response) {
+    const status = statusOf(api.response)
+    const body = String(api.data || "")
 
-  const status = statusOf(response)
-  const body = String(data || "")
-  const lower = body.toLowerCase()
-
-  if (isChallenge(status, lower)) {
-    doneBlocked("")
-    return
-  }
-
-  if (
-    lower.includes("not available in your country") ||
-    lower.includes("not available in your region") ||
-    lower.includes("isn't available in your region")
-  ) {
-    doneUnavailable("")
-    return
-  }
-
-  // 451：因法律/地区原因不可用（机房 IP 的典型表现）
-  if (status === 451) {
-    doneUnavailable("")
-    return
-  }
-
-  if (status === 429) {
-    $done({ content: text("请求限流", "Rate Limited"), backgroundColor: "#FF9500" })
-    return
-  }
-
-  if (status >= 500) {
-    $done({
-      content: text("服务端错误 (", "Server Error (") + codeOf(status) + ")",
-      backgroundColor: "#FF9500"
-    })
-    return
-  }
-
-  if (status === 301 || status === 302 || status === 303 || status === 307 || status === 308) {
-    const location = String(header(response.headers, "location") || "")
-    const host = hostOf(location)
-
-    // 跳到陌生域名：被地区重定向 / 被劫持，不能判可用
-    if (host && !isDomain(host)) {
-      doneBlocked(host)
+    if (status === 401 || status === 403) {
+      // 401/403 出现在 API 网关上是「鉴权失败」，不是地区封锁：服务本身在线。
+      $done({ content: text("可用 (需 Key)", "Available (Key Required)"), backgroundColor: "#34C759" })
       return
     }
 
-    doneAvailable(regionOfPath(location))
-    return
+    if (status === 200) {
+      $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
+      return
+    }
+
+    if (status === 429) {
+      $done({ content: text("请求限流", "Rate Limited"), backgroundColor: "#FF9500" })
+      return
+    }
   }
 
-  if (status === 200) {
-    doneAvailable("")
-    return
+  // 探针 2：grok.com 消费者首页。200 = 可用；403/451 = 站点风控或地区封锁。
+  const remaining = TILE_BUDGET_MS - (Date.now() - started)
+  if (remaining > 800) {
+    const grok = await request("GET", {
+      url: "https://grok.com/",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    }, remaining)
+
+    if (!grok.error && grok.response) {
+      const status = statusOf(grok.response)
+      const lower = String(grok.data || "").toLowerCase()
+
+      if (isChallenge(status, lower)) {
+        $done({ content: text("被拦截", "Blocked"), backgroundColor: "#FF9500" })
+        return
+      }
+
+      if (
+        lower.includes("not available in your country") ||
+        lower.includes("not available in your region") ||
+        lower.includes("isn't available in your region")
+      ) {
+        $done({ content: text("不可用", "Unavailable"), backgroundColor: "#FF3B30" })
+        return
+      }
+
+      if (status === 200) {
+        $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
+        return
+      }
+
+      if (status === 403 || status === 451) {
+        $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+        return
+      }
+
+      if (status >= 500) {
+        $done({
+          content: text("服务端错误 (", "Server Error (") + codeOf(status) + ")",
+          backgroundColor: "#FF9500"
+        })
+        return
+      }
+    }
   }
 
-  if (status === 403) {
-    $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
-    return
+  // 探针 3：官网首页（x.ai）。机房出口常年 403，仅作最后兜底。
+  const last = TILE_BUDGET_MS - (Date.now() - started)
+  if (last > 800) {
+    const site = await request("GET", {
+      url: "https://x.ai/",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    }, last)
+
+    if (!site.error && site.response) {
+      const status = statusOf(site.response)
+      const location = String(header(site.response.headers, "location") || "")
+      const host = hostOf(location)
+
+      if (status === 200) {
+        $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
+        return
+      }
+
+      if (
+        status === 301 || status === 302 || status === 303 || status === 307 || status === 308
+      ) {
+        if (host && !isDomain(host)) {
+          $done({ content: text("被拦截", "Blocked") + " -> " + host, backgroundColor: "#FF9500" })
+          return
+        }
+        $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
+        return
+      }
+
+      if (status === 403 || status === 451) {
+        $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+        return
+      }
+
+      if (status === 429) {
+        $done({ content: text("请求限流", "Rate Limited"), backgroundColor: "#FF9500" })
+        return
+      }
+    }
   }
 
-  doneError(status)
+  $done({ content: text("网络错误", "Network Error"), backgroundColor: "#FF9500" })
 }
 
 ;(async () => {

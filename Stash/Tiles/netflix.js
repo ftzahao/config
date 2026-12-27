@@ -2,7 +2,7 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -86,6 +86,75 @@ function regionOfUrl(url) {
   return match ? match[1].toUpperCase() : ""
 }
 
+// 主探针：Netflix 首页。
+// 实测（2026-12-27）：未登录访问 /title/<id> 要 5s+ 且返回近 1MB 的 SSR 页面，
+// 两个片源探针串起来必然顶满预算 → 长期显示「网络错误」。
+// 首页只��� 3s，且正文里带 "country":"US" 这样的出口国家字段，地区判定够用。
+async function checkHome(budgetMs) {
+  const { error, response, data } = await request("GET", {
+    url: "https://www.netflix.com/",
+    "auto-redirect": false,
+    headers: {
+      "User-Agent": UA,
+      "Accept-Language": "en-US,en;q=0.9"
+    },
+    timeout: 8
+  }, budgetMs)
+
+  if (error || !response) return { ok: false, network: true, region: "" }
+
+  const status = statusOf(response)
+  const headers = response.headers || {}
+  const body = String(data || "")
+  const lower = body.toLowerCase()
+
+  // 未登录会 302 到 /login：说明站点本身通，只是要登录
+  const location = String(header(headers, "location") || "")
+  if (status === 301 || status === 302 || status === 303 || status === 307 || status === 308) {
+    const host = locationHost(location)
+    if (host && !/(^|\.)netflix\.com$/i.test(host)) {
+      return { ok: false, network: false, region: "", blocked: true }
+    }
+    return { ok: true, network: false, region: "" }
+  }
+
+  if (isChallenge(status, lower)) {
+    return { ok: false, network: false, region: "", blocked: true }
+  }
+
+  if (
+    lower.includes("not available in your country") ||
+    lower.includes("not available in your region") ||
+    lower.includes("isn't available in your region")
+  ) {
+    return { ok: false, network: false, region: "", unavailable: true }
+  }
+
+  if (status === 200) {
+    // 正文里的出口国家字段（实测 "country":"US"）
+    const matched = body.match(/"country"\s*:\s*"([A-Za-z]{2})"/)
+    return {
+      ok: true,
+      network: false,
+      region: matched ? matched[1].toUpperCase() : ""
+    }
+  }
+
+  if (status === 403 || status === 451) {
+    return { ok: false, network: false, region: "", code: codeOf(status) }
+  }
+
+  return { ok: false, network: false, region: "", code: codeOf(status) }
+}
+
+// 取 Location 的 host（首页回退分支要用）
+function locationHost(location) {
+  const raw = String(location || "").trim()
+  if (!raw) return ""
+  const rest = raw.startsWith("//") ? raw.slice(2) : raw.replace(/^https?:\/\//i, "")
+  return rest.split("/")[0].split(":")[0].toLowerCase()
+}
+
 async function checkTitle(id, budgetMs) {
   // 不跟随重定向：未登录访问 /title/ 会 301 到 /<地区>-<语言>/title/...，
   // 地区码只在 Location / X-Originating-Url 里。
@@ -134,7 +203,17 @@ async function checkTitle(id, budgetMs) {
     return { ok: false, network: false, region: "", unavailable: true }
   }
 
-  if (status === 200) return { ok: true, network: false, region: "" }
+  if (status === 200) {
+    // 2026-12 实测：netflix.com 未登录访问 /title/ 已经不再 301 到 /<地区>-<语言>/ 前缀，
+    // x-originating-url 里也没有地区段（只有 https://www.netflix.com/title/<id>），
+    // 于是地区只能从响应体里的 "country":"XX" 字段取（实测能稳定拿到 US）。
+    const matched = String(body).match(/"country"\s*:\s*"([A-Za-z]{2})"/)
+    return {
+      ok: true,
+      network: false,
+      region: matched ? matched[1].toUpperCase() : ""
+    }
+  }
 
   return { ok: false, network: false, region: "", code: codeOf(status) }
 }
@@ -142,7 +221,28 @@ async function checkTitle(id, budgetMs) {
 async function main() {
   // 两次请求共享 TILE_BUDGET_MS，总时长永远 <= 2.5s，不会因为串行拖到 20s
   const started = Date.now()
-  const full = await checkTitle(70143836, TILE_BUDGET_MS)
+  const home = await checkHome(TILE_BUDGET_MS)
+
+  if (home.ok) {
+    $done({
+      content: (isChinese() ? "无限制" : "Full") + (home.region ? " (" + home.region + ")" : ""),
+      backgroundColor: "#34C759"
+    })
+    return
+  }
+
+  if (home.blocked) {
+    $done({ content: isChinese() ? "被拦截" : "Blocked", backgroundColor: "#FF9500" })
+    return
+  }
+
+  if (home.unavailable) {
+    $done({ content: isChinese() ? "不可用" : "Unavailable", backgroundColor: "#FF3B30" })
+    return
+  }
+
+  // 首页不可用时回退到片源页（更慢，但地区判定更准）
+  const full = await checkTitle(70143836, Math.max(1000, TILE_BUDGET_MS - (Date.now() - started)))
 
   if (full.region) {
     $done({

@@ -2,7 +2,7 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 2500
+const TILE_BUDGET_MS = 10000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -158,12 +158,20 @@ async function main() {
     // 正常首页会带 app shell 标记（data-app-env / og:site_name 等）。
     // 不能只凭长度判可用：错误页和拦截页往往也 >1000 字节。
     // 注意 body 已 toLowerCase，标记串必须一律小写。
+    // 2026-12 实测：x.com 首页已改版为纯客户端壳（无 og:meta、无 __initial_state__），
+    // 旧标记全部失配 → 明明 200 却被判成「未知」。改用新版壳标记：
+    //   · data-app-language：根 html 上的语言属性
+    //   · loading-x-anim-css：加载动画样式 id
+    //   · xweb.：前端配置前缀（xweb.display 等）
+    //   · <title>x</title>：无登录态首页标题
+    // 同时保留旧标记，等页面回滚时仍能识别。
     const appShell =
+      body.includes("data-app-language") ||
+      body.includes("loading-x-anim-css") ||
+      body.includes("xweb.") ||
+      body.includes("<title>x</title>") ||
       body.includes("data-app-env") ||
-      body.includes('property="og:site_name"') ||
-      body.includes("(formerly twitter)") ||
-      body.includes("__initial_state__") ||
-      body.includes("web-app")
+      body.includes('property="og:site_name"')
 
     if (!appShell) {
       $done({ content: isChinese() ? "未知" : "Unknown", backgroundColor: "#FF9500" })

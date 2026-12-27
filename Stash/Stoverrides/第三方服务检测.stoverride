@@ -200,10 +200,10 @@ tiles:
     url: https://grok.com
     timeout: 15
 
-  - name: Check_xAI
+  - name: Check_SpaceXSI
     interval: 1800
     collapsed: true
-    title: "xAI"
+    title: "SpaceXSI"
     content: 检测中...
     icon: https://raw.githubusercontent.com/ftzahao/config/main/assets/LogoXai.png
     backgroundColor: "#8E8E93"
@@ -456,8 +456,8 @@ script-providers:
     url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/grok.js
     interval: 86400
 
-  Check_xAI:
-    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/xai.js
+  Check_SpaceXSI:
+    url: https://raw.githubusercontent.com/ftzahao/config/main/Stash/Tiles/spacexsi.js
     interval: 86400
 
   Check_Copilot:
