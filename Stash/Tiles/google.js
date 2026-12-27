@@ -7,7 +7,8 @@ const UA =
 //   · 也不能无限等 —— 否则面板一直转圈
 // 超时统一以 { error: "timeout" } 收口，交给各脚本已有的网络错误分支处理。
 function request(method, params) {
-  const limit = ((params && Number(params.timeout) > 0 ? Number(params.timeout) : 8) * 1000) + 400
+  // 单请求上限 6s（+400ms 收口）：三个探针端点轮替时不能被一个卡住的请求拖满整轮。
+  const limit = ((params && Number(params.timeout) > 0 ? Number(params.timeout) : 6) * 1000) + 400
   const later = typeof setTimeout === "function" ? setTimeout : null
   const cancel = typeof clearTimeout === "function" ? clearTimeout : null
   return new Promise((resolve) => {
@@ -83,14 +84,41 @@ function isChallenge(status, body) {
 // www.google.com/generate_204 与 www.gstatic.com/generate_204 实测都是裸 204，
 // 不含任何地区信息，也不会跳到 google.com.hk 之类的地区站
 // （www.google.com 本身接受任意地区）。因此这里不做地区判定。
-async function main() {
-  // 关闭跟随：万一真出现 30x，也能看到真实的 3xx 与 Location 而不是被吞掉
-  const { error, response, data } = await request("GET", {
-    url: "https://www.google.com/generate_204",
+// 探针端点（按优先级）：
+//   1. https://www.google.com/generate_204  纯探活端点，204 = 正常（最准）
+//   2. https://google.com/generate_204       裸域（同一服务的另一入口）
+//   3. https://www.google.com/robots.txt    静态文本，作为连通性兜底
+// 真机上首个请求经常卡住（DNS 冷启 + 代理握手），单端点一挂就报「网络错误」；
+// 多端点轮替能把这类假失败救回来。
+const PROBES = [
+  "https://www.google.com/generate_204",
+  "https://google.com/generate_204",
+  "https://www.google.com/robots.txt"
+]
+
+async function probe(url) {
+  return request("GET", {
+    url: url,
     "auto-redirect": false,
     headers: { "User-Agent": UA },
-    timeout: 3
+    timeout: 6
   })
+}
+
+async function main() {
+  // 关闭跟随：万一真出现 30x，也能看到真实的 3xx 与 Location 而不是被吞掉
+  let error = null
+  let response = null
+  let data = null
+
+  for (let i = 0; i < PROBES.length; i++) {
+    const result = await probe(PROBES[i])
+    error = result.error
+    response = result.response
+    data = result.data
+
+    if (!error && response) break
+  }
 
   if (error) {
     $done({ content: text("网络错误", "Network Error"), backgroundColor: "#FF9500" })

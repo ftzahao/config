@@ -4,7 +4,8 @@ const UA =
 // ---- 本脚本配置 ----
 // 允许出现的业务域名：google.co.jp 的 /generate_204 有时会 30x 到同域的 /、/webhp，
 // 只有跳到 google.co.jp 之外的域名才说明被地区重定向或劫持。
-const DOMAINS = ["google.co.jp"]
+// google.com 也放行：google.co.jp 跳到 google.com 是 Google 自己的地区路由（正常行为）。
+const DOMAINS = ["google.co.jp", "google.com"]
 const COLOR = "#34C759"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
@@ -157,13 +158,45 @@ function doneError(status) {
 //   · 204 只说明「通」，不带地区信息，不输出 (REGION) 后缀；
 //   · 204 端点却被顶成 200/403 + CF 挑战页 = 网关劫持形态，必须判被拦截；
 //   · Location 跳到陌生域名仍是地区重定向/劫持，判被拦截并显示落点。
-async function main() {
-  const { error, response, data } = await request("GET", {
-    url: "https://www.google.co.jp/generate_204",
+// 探针端点（按优先级）：
+//   1. https://www.google.co.jp/generate_204  纯探活端点，204 = 正常（最准）
+//   2. https://google.co.jp/generate_204       裸域（同一服务的另一入口）
+//   3. https://www.google.co.jp/robots.txt    静态文本，作为连通性兜底
+// 真机上 google.co.jp 的首个请求经常卡住（DNS 冷启 + 代理握手），单端点一挂就报
+// 「网络错误」；多端点轮替能把这类假失败救回来。
+const PROBES = [
+  "https://www.google.co.jp/generate_204",
+  "https://google.co.jp/generate_204",
+  "https://www.google.co.jp/robots.txt"
+]
+
+async function probe(url, budgetMs) {
+  return request("GET", {
+    url: url,
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 8
-  })
+    timeout: 6
+  }, budgetMs)
+}
+
+async function main() {
+  const started = Date.now()
+
+  let error = null
+  let response = null
+  let data = null
+
+  for (let i = 0; i < PROBES.length; i++) {
+    const remaining = TILE_BUDGET_MS - (Date.now() - started)
+    if (remaining <= 800) break
+
+    const result = await probe(PROBES[i], remaining)
+    error = result.error
+    response = result.response
+    data = result.data
+
+    if (!error && response) break
+  }
 
   if (error || !response) {
     doneNetworkError()
