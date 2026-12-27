@@ -2,7 +2,7 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
-const TILE_BUDGET_MS = 10000
+const TILE_BUDGET_MS = 12000
 
 function request(method, params, budgetMs) {
   // 显式调用 $httpClient.get / $httpClient.post：不能把方法取出来再调，
@@ -116,6 +116,23 @@ async function main() {
   }, TILE_BUDGET_MS)
 
   if (r1.error || !r1.response) {
+    // /devices 失败不一定是网络不通：也可能是接口被风控。用站点图标复核一次，
+    // 图标能拿到就说明 disneyplus.com 是通的，只是 API 这条链路没走通。
+    const reach = await request("GET", {
+      url: "https://www.disneyplus.com/favicon.ico",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 4
+    }, TILE_BUDGET_MS)
+
+    if (!reach.error && reach.response && statusOf(reach.response) === 200) {
+      $done({
+        content: isChinese() ? "站点可达·接口受限" : "Reachable · API Restricted",
+        backgroundColor: "#FF9500"
+      })
+      return
+    }
+
     $done({ content: isChinese() ? "网络错误" : "Network Error", backgroundColor: "#FF9500" })
     return
   }
@@ -169,6 +186,21 @@ async function main() {
   }, afterDevices)
 
   if (r2.error || !r2.response) {
+    const reach = await request("GET", {
+      url: "https://www.disneyplus.com/favicon.ico",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 4
+    }, TILE_BUDGET_MS)
+
+    if (!reach.error && reach.response && statusOf(reach.response) === 200) {
+      $done({
+        content: isChinese() ? "站点可达·接口受限" : "Reachable · API Restricted",
+        backgroundColor: "#FF9500"
+      })
+      return
+    }
+
     $done({ content: isChinese() ? "网络错误" : "Network Error", backgroundColor: "#FF9500" })
     return
   }
@@ -190,6 +222,24 @@ async function main() {
 
   const json2 = parseJson(body2)
   const refreshToken = json2 && json2.refresh_token
+
+  // 实测（2026-12-27）：/token 的响应体里已经带了 session（inSupportedLocation 与
+  // location.countryCode 都在里面），所以第三步 graphql 只是重复确认。
+  // 真机上三次串行 POST 很容易撞预算 → 面板显示「网络错误」，
+  // 因此这里优先用 /token 自带的 session 收口，只在缺 session 时才补发 graphql。
+  const tokenSession = json2 && json2.session
+  if (tokenSession && tokenSession.location && tokenSession.location.countryCode) {
+    if (tokenSession.inSupportedLocation === false) {
+      $done({ content: isChinese() ? "不可用" : "Unavailable", backgroundColor: "#FF3B30" })
+      return
+    }
+    const country = String(tokenSession.location.countryCode).toUpperCase()
+    $done({
+      content: (isChinese() ? "可用 (" : "Available (") + country + ")",
+      backgroundColor: "#34C759"
+    })
+    return
+  }
 
   if (!refreshToken) {
     $done({

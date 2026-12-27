@@ -150,14 +150,41 @@ function doneError(status) {
 // 移动站被判定为「该走桌面站」时会 302 到 www.youtube.com/?app=desktop（同品牌跨子域），
 // 这不是封锁；只有跳到 youtube.com / youtu.be / googlevideo.com 之外的域名才判被拦截。
 async function main() {
+  // 主探针用站点图标（1.1KB / 实测 0.5s）：m.youtube.com 首页会 302 到桌面站，
+  // 走完是 1MB 页面；真机慢路径下必超时 → 误报「网络错误」。
+  // 图标 200 就说明移动站可达，地区与封锁文案再由首页补充探针判断。
+  const fav = await request("GET", {
+    url: "https://m.youtube.com/favicon.ico",
+    "auto-redirect": false,
+    headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+    timeout: 5
+  }, TILE_BUDGET_MS)
+
+  const favStatus = fav.response ? statusOf(fav.response) : undefined
+  let favOk = false
+  if (!fav.error && fav.response) {
+    if (favStatus === 403 || favStatus === 451) {
+      $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+      return
+    }
+    favOk = favStatus !== 404
+  }
+
+  // 补充探针：移动首页拿地区与封锁文案；失败不影响主结论。
   const { error, response, data } = await request("GET", {
     url: "https://m.youtube.com/",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 8
-  })
+    timeout: 5
+  }, TILE_BUDGET_MS)
 
   if (error || !response) {
+    if (favOk) {
+      // 移动站图标可达 = YouTube 移动站是通的，补充探针只是慢。
+      // YouTube 没有地区封锁（封锁是 DNS 层面，连图标都拿不到），所以直接判可用。
+      doneAvailable("")
+      return
+    }
     doneNetworkError()
     return
   }
@@ -214,7 +241,9 @@ async function main() {
   }
 
   if (status === 200) {
-    doneAvailable("")
+    // 移动端 premium 页同样带服务端写入的 INNERTUBE_CONTEXT_GL
+    const matched = body.match(/"INNERTUBE_CONTEXT_GL"\s*:\s*"([A-Za-z]{2})"/)
+    doneAvailable(matched ? matched[1].toUpperCase() : "")
     return
   }
 

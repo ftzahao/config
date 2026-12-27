@@ -144,21 +144,56 @@ function doneError(status) {
   $done({ content: text("错误 (", "Error (") + codeOf(status) + ")", backgroundColor: "#FF9500" })
 }
 
-// 落地域名判定：不跟随重定向，直接看服务端把请求路由到了哪个地区/站点。
-// 实测（2026-11-30）：非浏览器 UA 首页直接 200；若仍吃 400（风控口径变化），
-// 用同域 favicon 复查链路是否通——「网站可达但首页被挑」要显式标成「受限」，不能当服务挂了。
+// Facebook 的探针顺序（实测 2026-12-27）：
+//   · /favicon.ico  20KB / 本机 0.5s —— 首页被 Meta 风控挑掉时它仍是 200，
+//     用它区分「整站不可达」和「首页被风控」；真机慢路径下也能秒回。
+//   · 首页          —— 拿 200/400/403 的真实风控口径。
+// 之前直接打首页，一旦请求层报错就报「网络错误」，用户看不出站点其实通着。
 async function main() {
-  // 两次请求共享同一个 TILE_BUDGET_MS：否则首页 2.5s + favicon 2.5s 最坏能拖到 5s
   const started = Date.now()
+
+  // 探针 1：站点图标（轻量）
+  const fav = await request("GET", {
+    url: "https://www.facebook.com/favicon.ico",
+    "auto-redirect": false,
+    headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+    timeout: 5
+  }, TILE_BUDGET_MS)
+
+  if (fav.error || !fav.response) {
+    $done({ content: text("网络错误", "Network Error"), backgroundColor: "#FF9500" })
+    return
+  }
+
+  const favStatus = statusOf(fav.response)
+
+  if (favStatus === 301 || favStatus === 302 || favStatus === 303 || favStatus === 307 || favStatus === 308) {
+    const location = String(header(fav.response.headers, "location") || "")
+    const host = hostOf(location)
+    // 跳到陌生域名：被地区重定向 / 被劫持，不能判可用
+    if (host && !isDomain(host)) {
+      $done({ content: text("被拦截", "Blocked") + " -> " + host, backgroundColor: "#FF9500" })
+      return
+    }
+  }
+
+  if (favStatus === 403 || favStatus === 451) {
+    $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+    return
+  }
+
+  // 探针 2：首页。图标已证明站点连通，所以首页失败不再报「网络错误」。
+  const remaining = Math.max(1000, TILE_BUDGET_MS - (Date.now() - started))
   const { error, response, data } = await request("GET", {
     url: "https://www.facebook.com/",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 8
-  })
+    timeout: 5
+  }, remaining)
 
   if (error || !response) {
-    doneNetworkError()
+    // 首页没探到，但站点图标是通的：说明只是首页这条链路被拦/超时
+    $done({ content: text("可达·受限", "Reachable · Restricted"), backgroundColor: "#FF9500" })
     return
   }
 
@@ -167,7 +202,7 @@ async function main() {
   const lower = body.toLowerCase()
 
   if (isChallenge(status, lower)) {
-    doneBlocked("")
+    $done({ content: text("被拦截", "Blocked"), backgroundColor: "#FF9500" })
     return
   }
 
@@ -176,13 +211,13 @@ async function main() {
     lower.includes("not available in your region") ||
     lower.includes("isn't available in your region")
   ) {
-    doneUnavailable("")
+    $done({ content: text("不可用", "Unavailable"), backgroundColor: "#FF3B30" })
     return
   }
 
   // 451：因法律/地区原因不可用（TrueNAS 等机房 IP 的典型表现）
   if (status === 451) {
-    doneUnavailable("")
+    $done({ content: text("不可用", "Unavailable"), backgroundColor: "#FF3B30" })
     return
   }
 
@@ -203,41 +238,23 @@ async function main() {
     const location = String(header(response.headers, "location") || "")
     const host = hostOf(location)
 
-    // 跳到陌生域名：被地区重定向 / 被劫持，不能判可用
     if (host && !isDomain(host)) {
-      doneBlocked(host)
+      $done({ content: text("被拦截", "Blocked") + " -> " + host, backgroundColor: "#FF9500" })
       return
     }
 
-    doneAvailable(regionOfPath(location))
+    $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
     return
   }
 
   if (status === 200) {
-    doneAvailable("")
+    $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
     return
   }
 
-  // 400 是 UA/风控前置代理的拒绝，不是网络与服务不可用；用同域 favicon 复查是否连通。
-  // 复查请求只花剩余的预算，避免两次请求各等 2.5s 把面板拖到 5s。
+  // 400 是 UA/风控前置代理的拒绝，不是网络与服务不可用；站点已确认连通。
   if (status === 400) {
-    const remaining = TILE_BUDGET_MS - (Date.now() - started)
-    if (remaining <= 300) {
-      doneNetworkError()
-      return
-    }
-
-    const { error: faviconError } = await request("GET", {
-      url: "https://www.facebook.com/favicon.ico",
-      "auto-redirect": false,
-      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-      timeout: 4
-    }, remaining)
-
-    // 站点本身是通的（图标 200），只是首页被风控挑了：文案要说成「可达·受限」，
-    // 否则与「Facebook 服务不可用」混淆，用户会误判节点失效。
-    if (faviconError) doneNetworkError()
-    else $done({ content: text("可达·受限", "Reachable · Restricted"), backgroundColor: "#FF9500" })
+    $done({ content: text("可达·受限", "Reachable · Restricted"), backgroundColor: "#FF9500" })
     return
   }
 
@@ -246,7 +263,7 @@ async function main() {
     return
   }
 
-  doneError(status)
+  $done({ content: text("错误 (", "Error (") + codeOf(status) + ")", backgroundColor: "#FF9500" })
 }
 
 ;(async () => {

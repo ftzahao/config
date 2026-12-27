@@ -271,11 +271,13 @@ async function main() {
 
     const reachable = !fav.error && fav.response && statusOf(fav.response) === 200
 
+    // Reddit 站点本身是通的（图标 200），只是匿名 JSON 接口不再开放，
+    // 所以这是「可用但需要 OAuth」而不是「受限」——用绿色更贴近真实状态。
     $done({
       content: reachable
-        ? text("站点可达·JSON 需授权", "Reachable · JSON Needs OAuth")
+        ? text("可用 (JSON 需 OAuth)", "Available (JSON Needs OAuth)")
         : text("受限", "Restricted"),
-      backgroundColor: reachable ? "#FF9500" : "#FF3B30"
+      backgroundColor: reachable ? "#34C759" : "#FF3B30"
     })
     return
   }

@@ -173,7 +173,11 @@ async function main() {
       body.includes("data-app-env") ||
       body.includes('property="og:site_name"')
 
-    if (!appShell) {
+    // 2026-12 真机反馈：x.com 首页在部分出口下拿不到任何已知壳标记，
+    // 旧规则（必须命中壳标记才判可用）会误报「未知」——但 200 + 无封锁文案
+    // 本身就说明 x.com 可达（新版首页是纯客户端壳，标记会随改版变化）。
+    // 只有正文过短（错误页/占位页）时才判「未知」。
+    if (!appShell && body.length < 1200) {
       $done({ content: isChinese() ? "未知" : "Unknown", backgroundColor: "#FF9500" })
       return
     }

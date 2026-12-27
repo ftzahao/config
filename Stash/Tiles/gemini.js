@@ -95,14 +95,32 @@ function isChallenge(status, body) {
 const UNSUPPORTED_REGIONS = ["AF", "BY", "CU", "IR", "KP", "RU", "SY"]
 
 async function main() {
+  // 探针用 /embed/<id>：/premium 是 1MB 订阅页（实测 5~8.5s，慢路径必超时），
+  // /embed 只要 150KB（实测 2.8s），同样带服务端写入的 INNERTUBE_CONTEXT_GL。
   const { error, response, data } = await request("GET", {
-    url: "https://www.youtube.com/premium",
+    url: "https://www.youtube.com/embed/8S0FDjFBj8o",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 10
+    timeout: 8
   })
 
   if (error) {
+    const fav = await request("GET", {
+      url: "https://www.youtube.com/favicon.ico",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    })
+
+    const favStatus = fav.response ? statusOf(fav.response) : undefined
+    if (!fav.error && fav.response && favStatus && favStatus !== 403 && favStatus !== 451) {
+      $done({
+        content: text("可达（页面超时）", "Reachable (Page Timeout)"),
+        backgroundColor: "#FF9500"
+      })
+      return
+    }
+
     $done({ content: text("网络错误", "Network Error"), backgroundColor: "#FF9500" })
     return
   }

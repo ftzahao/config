@@ -8,6 +8,10 @@ const UA =
 const DOMAINS = ["wikipedia.org", "wikimedia.org"]
 const COLOR = "#34C759"
 
+// ---- 轻量探针 ----
+// 回退探针用语言子域的图标：www.wikipedia.org/favicon.ico 会 301 到它。
+const WIKI_ICON = "https://en.wikipedia.org/favicon.ico"
+
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 10000
 
@@ -157,6 +161,24 @@ async function main() {
   })
 
   if (error || !response) {
+    // 主探针没拿到响应：先用轻量静态资源复核站点是否真的不通。
+    // 站点图标能拿到 → 站点是通的，只是主探针这条链路超时/被拦，
+    // 此时报「网络错误」会让人误以为节点失效。
+    const fallback = await request("GET", {
+      url: WIKI_ICON,
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    }, TILE_BUDGET_MS)
+
+    const fallbackStatus = fallback.response ? statusOf(fallback.response) : undefined
+    if (!fallback.error && fallback.response && fallbackStatus && fallbackStatus !== 403 && fallbackStatus !== 451) {
+      // Wikipedia 的地区封锁是 DNS 层面的，图标也拿不到；
+      // 图标可达即说明站点正常，主页只是超时。
+      doneAvailable("")
+      return
+    }
+
     doneNetworkError()
     return
   }

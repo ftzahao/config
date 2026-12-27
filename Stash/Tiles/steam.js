@@ -7,6 +7,10 @@ const UA =
 const DOMAINS = ["steampowered.com", "steamcommunity.com"]
 const COLOR = "#34C759"
 
+// ---- 轻量探针 ----
+// Steam 商店本身没有地区封锁，主页超时不代表服务不可用。
+const STEAM_ICON = "https://store.steampowered.com/favicon.ico"
+
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 10000
 
@@ -148,14 +152,53 @@ function doneError(status) {
 // store.steampowered.com 在部分地区会 302 到同域带查询串（?cc=cn），这仍是可用；
 // 只有跳到 DOMAINS 之外的域名才说明被地区重定向或劫持。
 async function main() {
+  // 主探针用站点图标（38KB / 实测 0.85s）：store.steampowered.com 首页是 1.3MB 的 SSR 页面，
+  // 真机慢路径下必超时 → 长期显示「网络错误」，而 Steam 商店其实一直是通的。
+  const fav = await request("GET", {
+    url: STEAM_ICON,
+    "auto-redirect": false,
+    headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+    timeout: 5
+  }, TILE_BUDGET_MS)
+
+  const favStatus = fav.response ? statusOf(fav.response) : undefined
+  let favOk = false
+  if (!fav.error && fav.response) {
+    if (favStatus === 301 || favStatus === 302 || favStatus === 303 || favStatus === 307 || favStatus === 308) {
+      const host = hostOf(String(header(fav.response.headers, "location") || ""))
+      if (host && !isDomain(host)) {
+        doneBlocked(host)
+        return
+      }
+    }
+    if (favStatus === 403 || favStatus === 451) {
+      $done({ content: text("受限", "Restricted"), backgroundColor: "#FF3B30" })
+      return
+    }
+    if (favStatus >= 500) {
+      $done({
+        content: text("服务端错误 (", "Server Error (") + codeOf(favStatus) + ")",
+        backgroundColor: "#FF9500"
+      })
+      return
+    }
+    favOk = favStatus !== 404
+  }
+
+  // 补充探针：首页拿地区与封锁文案；失败也不影响主结论（图标已证明连通）。
   const { error, response, data } = await request("GET", {
     url: "https://store.steampowered.com/",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 8
-  })
+    timeout: 5
+  }, TILE_BUDGET_MS)
 
   if (error || !response) {
+    if (favOk) {
+      // 图标通了但首页超时：Steam 商店本身没有地区封锁，图标可达即服务可用。
+      doneAvailable("")
+      return
+    }
     doneNetworkError()
     return
   }

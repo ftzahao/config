@@ -159,6 +159,21 @@ async function main() {
   })
 
   if (error || !response) {
+    // 主探针超时：grok.com 首页是数百 KB 的 SSR 页面，慢路径容易超时。
+    // 用 robots.txt（1.2KB）复核站点是否真的不通，通了就是「可达」。
+    const probe = await request("GET", {
+      url: "https://grok.com/robots.txt",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    }, TILE_BUDGET_MS)
+
+    const probeStatus = probe.response ? statusOf(probe.response) : undefined
+    if (!probe.error && probe.response && probeStatus === 200) {
+      doneAvailable("")
+      return
+    }
+
     doneNetworkError()
     return
   }

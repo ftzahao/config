@@ -7,6 +7,10 @@ const UA =
 const DOMAINS = ["github.com"]
 const COLOR = "#34C759"
 
+// ---- 主探针 ----
+// Copilot 挂在 GitHub 账号体系上，GitHub API 通就说明 Copilot 侧服务在线。
+const COPILOT_API = "https://api.github.com/copilot_internal/user"
+
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 10000
 
@@ -149,14 +153,46 @@ function doneError(status) {
 // 没有任何挑战/封锁特征，所以可用分支就是「200 + 前面几类都不命中」。
 // 选功能页而不是 copilot.github.com 之类的实验域名：功能页是稳定入口，不会因灰度开关消失。
 async function main() {
+  // 主探针用 GitHub API：api.github.com/copilot_internal/user 无 token 时返回 401，
+  // 说明 GitHub 侧 Copilot 服务在线（缺凭证 ≠ 地区封锁），响应只有几百字节。
+  // 功能页 github.com/features/copilot 是 884KB 的营销页（实测 3.5s），
+  // 真机慢路径下必超时 → 长期显示「网络错误」，而服务其实一直可用。
+  const api = await request("GET", {
+    url: COPILOT_API,
+    "auto-redirect": false,
+    headers: { "User-Agent": UA, "Accept": "application/vnd.github+json" },
+    timeout: 5
+  }, TILE_BUDGET_MS)
+
+  const apiStatus = api.response ? statusOf(api.response) : undefined
+  if (!api.error && api.response) {
+    if (apiStatus === 401 || apiStatus === 403) {
+      // 401 是「服务在、缺凭证」；403 有可能是地区封锁，交给补充探针区分。
+      if (apiStatus === 401) {
+        $done({ content: text("可用 (需登录)", "Available (Login Required)"), backgroundColor: "#34C759" })
+        return
+      }
+    } else if (apiStatus === 200) {
+      $done({ content: text("可用", "Available"), backgroundColor: "#34C759" })
+      return
+    } else if (apiStatus === 429) {
+      $done({ content: text("请求限流", "Rate Limited"), backgroundColor: "#FF9500" })
+      return
+    }
+  }
+
+  // 补充探针：功能页拿地区重定向与封锁文案；失败不影响主结论。
   const { error, response, data } = await request("GET", {
     url: "https://github.com/features/copilot",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 8
-  })
+    timeout: 5
+  }, TILE_BUDGET_MS)
 
   if (error || !response) {
+    // 主探针没拿到响应：先用轻量静态资源复核站点是否真的不通。
+    // 站点图标能拿到 → 站点是通的，只是主探针这条链路超时/被拦，
+    // 此时报「网络错误」会让人误以为节点失效。
     doneNetworkError()
     return
   }

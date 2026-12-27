@@ -8,6 +8,10 @@ const UA =
 const DOMAINS = ["pypi.org", "pythonhosted.org"]
 const COLOR = "#34C759"
 
+// ---- 轻量探针 ----
+// PyPI 站点没有地区封锁，接口超时 ≠ 服务不可用。
+const PYPI_ICON = "https://pypi.org/favicon.ico"
+
 // 整个 tile 的 $done 总预算：超过就立刻用「网络错误」收尾，绝不让面板停在「检测中…」
 const TILE_BUDGET_MS = 10000
 
@@ -174,6 +178,23 @@ async function main() {
   })
 
   if (error || !response) {
+    // 主探针没拿到响应：先用轻量静态资源复核站点是否真的不通。
+    // 站点图标能拿到 → 站点是通的，只是主探针这条链路超时/被拦，
+    // 此时报「网络错误」会让人误以为节点失效。
+    const fallback = await request("GET", {
+      url: PYPI_ICON,
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    }, TILE_BUDGET_MS)
+
+    const fallbackStatus = fallback.response ? statusOf(fallback.response) : undefined
+    if (!fallback.error && fallback.response && fallbackStatus && fallbackStatus !== 403 && fallbackStatus !== 451) {
+      // PyPI 没有地区封锁，站点图标可达即服务可用，接口只是慢。
+      doneAvailable("")
+      return
+    }
+
     doneNetworkError()
     return
   }

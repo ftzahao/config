@@ -236,6 +236,8 @@ async function main() {
   }
 
   // 探针 3：官网首页（x.ai）。机房出口常年 403，仅作最后兜底。
+  //   （x.ai/favicon.ico 是 15KB 的静态资源，200 即说明站点可达，
+  //     比 403 的首页更适合当兜底判据。）
   const last = TILE_BUDGET_MS - (Date.now() - started)
   if (last > 800) {
     const site = await request("GET", {

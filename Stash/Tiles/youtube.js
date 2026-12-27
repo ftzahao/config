@@ -84,14 +84,34 @@ function isChallenge(status, body) {
 //   · INNERTUBE_CONTEXT_GL 由服务端按出口 IP 写入（?gl=US 也改不掉），最可信
 //   · 单独的 GL 会被 ?gl= 查询参数覆盖，仅作兜底
 async function main() {
+  // 探针用 /embed/<id> 而不是 /premium：
+  // /premium 是 1MB 的完整订阅页（实测 5~8.5s，慢路径必超时 → 误报「网络错误」），
+  // /embed 只有 150KB（实测 2.8s），而且同样带服务端写入的 INNERTUBE_CONTEXT_GL 地区信号。
   const { error, response, data } = await request("GET", {
-    url: "https://www.youtube.com/premium",
+    url: "https://www.youtube.com/embed/8S0FDjFBj8o",
     "auto-redirect": false,
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
-    timeout: 10
+    timeout: 8
   })
 
   if (error) {
+    // 补充探针：站点图标。图标通就说明 YouTube 站点可达，只是这条链路超时。
+    const fav = await request("GET", {
+      url: "https://www.youtube.com/favicon.ico",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    })
+
+    const favStatus = fav.response ? statusOf(fav.response) : undefined
+    if (!fav.error && fav.response && favStatus && favStatus !== 403 && favStatus !== 451) {
+      $done({
+        content: text("可达（页面超时）", "Reachable (Page Timeout)"),
+        backgroundColor: "#FF9500"
+      })
+      return
+    }
+
     $done({ content: text("网络错误", "Network Error"), backgroundColor: "#FF9500" })
     return
   }

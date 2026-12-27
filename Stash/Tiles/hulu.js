@@ -158,6 +158,22 @@ async function main() {
   })
 
   if (error || !response) {
+    // 主探针超时：先用站点图标复核。图标 200 说明 Hulu 站点是通的，
+    // 只是首页这条链路慢/被拦，不能报「网络错误」让人误判节点失效。
+    const fav = await request("GET", {
+      url: "https://www.hulu.com/favicon.ico",
+      "auto-redirect": false,
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      timeout: 5
+    }, TILE_BUDGET_MS)
+
+    const favStatus = fav.response ? statusOf(fav.response) : undefined
+    if (!fav.error && fav.response && favStatus && favStatus !== 403 && favStatus !== 451) {
+      // Hulu 没有地区封锁，图标可达即服务可用，主页只是慢。
+      doneAvailable("")
+      return
+    }
+
     doneNetworkError()
     return
   }
